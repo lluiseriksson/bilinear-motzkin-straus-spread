@@ -1,0 +1,12 @@
+import BilinearMotzkinStraus
+
+#print axioms BMS.universal_neighborhood_averaging_identity
+#print axioms BMS.exists_vertex_delta_nonneg
+#print axioms BMS.bilinear_motzkin_straus_domination
+#print axioms BMS.hellinger_cauchy_schwarz_all_r
+#print axioms BMS.rank2_bilinear_factorization
+#print axioms BMS.c5_phase_transition_window_pos
+#print axioms BMS.all_r_global_threshold_clearing
+#print axioms BMS.lp_duality_elementary_spread
+#print axioms BMS.r3_certified_spread_clearings
+#print axioms BMS.r4_r5_r6_certified_spread_clearings

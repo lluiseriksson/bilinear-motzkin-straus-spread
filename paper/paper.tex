@@ -1,0 +1,937 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=2.6cm,right=2.2cm,top=2.3cm,bottom=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\W}{\mathcal{W}}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\FamI}{\mathrm{Fam1}}
+\newcommand{\FamII}{\mathrm{Fam2}}
+\newcommand{\Paw}{\mathrm{Paw}}
+
+\title{\textbf{The Bilinear Motzkin--Straus Theorem, Indefinite Rank-2 Phase Transition, and Unconditional Global Complete-$r$-Partite Regimes for $K_{r+1}$-Free Spectral Spread}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The classical Motzkin--Straus theorem reduces maximizing positive semidefinite rank-$1$ quadratic forms $f^\top A_G f$ over $K_{r+1}$-free graphs to complete $r$-partite graphs, giving a spectral proof of Tur\'an's theorem. By contrast, maximizing the weighted spectral spread $m_r(s) = \sup_{W \in \W_r}\bigl(s\,\lambda_1(W) - (1-s)\,\lambda_{\min}(W)\bigr)$ over all $K_{r+1}$-free graphons $W \in \W_r$ involves an \emph{indefinite rank-$2$} quadratic form $s\,\langle f, W f\rangle - (1-s)\,\langle g, W g\rangle$, for which Zykov symmetrization and Lagrangian pushing fail. Prior work determined the exact complete-$r$-partite optimum $m_r^{\mathrm{part}}(s)$ for all $r \ge 2$ and discovered non-partite breakout at $r \ge 12$, leaving global $K_{r+1}$-free optimality over arbitrary $W \in \W_r$ open for every $r \ge 3$ and $s \in (\tfrac{1}{4}, 1)$.
+
+We break this obstruction with four main theorems. First, we prove an \emph{Exact All-$r$ Bilinear Motzkin--Straus Theorem}: via a universal neighborhood-averaging identity valid on every simple graph with no clique hypothesis, for every $K_{r+1}$-free graph $G$ and all $p, q \ge 0$, there exists a complete $r$-partite graph $K_{V_1,\dots,V_r}$ on $V(G)$ with $p^\top A_G q \le p^\top A_{K_{V_1,\dots,V_r}} q$. A regularity-free measure-theoretic lift extends this directly to all graphons $W \in \W_r$, yields the sharp Bhattacharyya--Hellinger--Motzkin--Straus inequality $\langle p, W q\rangle \le P Q - \frac{1}{r}\bigl(\int \sqrt{p q}\bigr)^2$ with complete equality characterization, and transfers domination to indefinite rank-$2$ forms $f^\top A_G f - g^\top A_G g$ whenever $\max_i |g_i|/f_i \le 1$. Second, we establish a \emph{sharp phase transition at $\rho_c = 1$}: for every $r \ge 2$ and every $\rho > 1$, an explicit construction on $K_{r-2} \vee C_5$ with $\max_i |g_i|/f_i = \rho$ strictly beats every $r$-partite subgraph. Third, combining a six-line Rayleigh-quotient ellipse identity on $\W_r$ (requiring no eigenvalue simplicity) with Bessel--Motzkin--Straus orthogonality and an iterative $L^\infty$ contraction, we prove unconditionally over \emph{all} $W \in \W_r$ that $m_r(s) = m_r^{\mathrm{part}}(s)$ on $[1 - 1/r^2, 1]$ for every $r \ge 3$ (purely analytically, zero computer assistance) and on sharpened continuous intervals $[s_{\mathrm{glob}}(r), 1]$ for $3 \le r \le 12$, starting at $s_{\mathrm{glob}}(3) = 37/50 = 0.740$ (completely self-contained, certified uniformly across $[s_{\mathrm{glob}}(r), 1 - 1/r^2]$ in $53$ exact rational slices). Fourth, intersecting these certified bilinear Motzkin--Straus supporting hyperplanes with universal graphon bounds yields the first unconditional global upper bounds on unweighted $K_{r+1}$-free spectral spread $\lambda_1(W) - \lambda_{\min}(W)$: a zero-external-theorem bound $< 1.106$ for $K_4$-free graphons, an elementary LP bound $1.08718$ (resp.\ $1.14333$) for $K_4$-free (resp.\ $K_5$-free), and via the unconstrained $3$-arc boundary of Hou and Lu (2026), exact bounds $U_{\mathrm{HL}}(r)$ strictly beating both $2/\sqrt{3} \approx 1.15470$ and naive Tur\'an--Hou--Lu across all $3 \le r \le 11$—reaching $26971/25000 = 1.07884$ for $K_4$-free graphons, closing $74.74\%$ of the gap from $2/\sqrt{3}$ to the complete tripartite benchmark $\frac{6+4\sqrt{6}}{15} \approx 1.05320$. All exact-$\Q$ certificates pass an AST-pure zero-float verifier and $50$-digit cross-validation, and the full all-$n$, all-$r$ Bilinear Motzkin--Straus theorem plus core algebraic clearings is formalized across $10$ standalone pure-\texttt{Init} theorems in Lean~4.36.0 with zero \texttt{sorry}, zero \texttt{Classical.choice}, and zero \texttt{native\_decide}.
+
+\medskip
+\noindent\textbf{Record \& Code:} AIRR.SCIENCE \texttt{ARR-2026-FAJMNNNPZ89CATQX} v1\\
+(\texttt{ark:/77985/a1arr2026fajmnnnpz89catqx.v1}).\\
+Companion MIT code, exact-$\Q$ certificates, and Lean~4.36.0 proofs:\\
+\url{https://github.com/lluiseriksson/bilinear-motzkin-straus-spread} (\texttt{v1.0.0}).
+\end{abstract}
+
+%======================================================================
+\section{Introduction and Main Results}\label{sec:intro}
+%======================================================================
+
+Let $\W_0$ denote the space of symmetric measurable graphons $W : [0,1]^2 \to [0,1]$, equipped with the Hilbert--Schmidt integral operator $(W u)(x) = \int_0^1 W(x,y) u(y)\,dy$ on $L^2([0,1])$, whose largest and smallest eigenvalues we write as $\mu(W) := \lambda_1(W) \ge 0$ and $-\tau(W) := \lambda_{\min}(W) \le 0$. For an integer $r \ge 2$, let
+\begin{align*}
+  \W_r &:= \bigl\{W \in \W_0 : t(K_{r+1}, W) = 0\bigr\}, \\
+  t(K_{r+1}, W) &:= \int_{[0,1]^{r+1}} \prod_{1 \le i < j \le r+1} W(x_i, x_j)\,dx_1 \cdots dx_{r+1},
+\end{align*}
+be the closed class of $K_{r+1}$-free graphons, and let $\W_r^{\mathrm{part}} \subset \W_r$ be the subclass of complete $r$-partite graphons. For every weight parameter $s \in [0, 1]$, the \emph{global $K_{r+1}$-free weighted spectral spread} and its complete-$r$-partite restriction are
+\begin{equation}\label{eq:def-mr}
+  m_r(s) := \sup_{W \in \W_r} \bigl(s\,\mu(W) + (1-s)\,\tau(W)\bigr), \qquad
+  m_r^{\mathrm{part}}(s) := \sup_{W \in \W_r^{\mathrm{part}}} \bigl(s\,\mu(W) + (1-s)\,\tau(W)\bigr).
+\end{equation}
+At $s = 1$, Tur\'an's theorem~\cite{Turan1941}, Motzkin--Straus~\cite{MotzkinStraus1965}, and Nikiforov's spectral Tur\'an theorem~\cite{Nikiforov2007} give $m_r(1) = m_r^{\mathrm{part}}(1) = 1 - \frac{1}{r}$. At $s = \tfrac{1}{2}$, $2 m_r(\tfrac{1}{2}) = \sup_{W \in \W_r} (\lambda_1(W) - \lambda_{\min}(W))$ is the asymptotic normalized unweighted spectral spread of $K_{r+1}$-free graphs, extending the classic spread problem of Gregory--Hershkowitz--Kirkland~\cite{GHK2001} and Breen--Riasanovsky--Tait--Urschel~\cite{BRTU2022} ($\sup_{W \in \W_0} (\mu + \tau) = \frac{2}{\sqrt{3}}$; see also Linz--Lu--Wang~\cite{LLW2024} for forbidden-minor analogues) as well as the unconstrained weighted-spread phase-transition theorem of Hou and Lu~\cite{HL2026}.
+
+In~\cite{Eriksson2026Partite}, the exact complete-$r$-partite feasible region $\Gam_r^{\mathrm{part}} = \{(\mu(W), \tau(W)) : W \in \W_r^{\mathrm{part}}\}$ and weighted spread $m_r^{\mathrm{part}}(s)$ were determined in closed form for every $r \ge 2$ and $s \in [0, 1]$, and the non-partite family $\Paw_r = T_{r-1} \vee K_2$ was proved to break $\conv(\Gam_r^{\mathrm{part}})$ at $r \ge 12$ on a subinterval $(s_0(r), \tfrac{1}{2})$. However, as highlighted in~\cite[Remark~1.2 and Section~8]{Eriksson2026Partite}, \emph{no unconditional global theorem} over arbitrary $K_{r+1}$-free graphons $W \in \W_r$ was known for any $r \ge 3$ and any $s \in (\tfrac{1}{4}, 1)$: neither an interval $[s_{\mathrm{glob}}(r), 1]$ on which $m_r(s) = m_r^{\mathrm{part}}(s)$ holds globally, nor any unweighted $K_{r+1}$-free spread upper bound improving upon the naive intersection of $\mu \le 1 - \frac{1}{r}$ with the unconstrained boundary $\partial\Gam_\infty$ of~\cite{HL2026}.
+
+\medskip
+\noindent\textbf{The structural obstruction.}
+Why do classical tools for $s = 1$ collapse as soon as $s < 1$? For $s = 1$, $\mu(W) = \sup_{\|f\|_2=1} \langle f, W f\rangle$ with $f \ge 0$ is a \emph{rank-$1$ positive} quadratic form; cloning higher-degree vertices (Zykov symmetrization~\cite{Zykov1949}) or pushing mass along non-edges (Motzkin--Straus~\cite{MotzkinStraus1965}) monotonically increases $\langle f, W f\rangle$ while preserving $K_{r+1}$-freeness. For $s \in (0, 1)$, however,
+\[
+  s\,\mu(W) + (1-s)\,\tau(W) = s\,\langle f, W f\rangle - (1-s)\,\langle g, W g\rangle
+\]
+is an \emph{indefinite rank-$2$} quadratic form whose edge weights $s f(x) f(y) - (1-s) g(x) g(y)$ can change sign. Adding edges or cloning vertices can decrease $-\langle g, W g\rangle$, and indeed complete $r$-partite graphs are \emph{not} globally optimal everywhere (witnessed by $\Paw_r$ for $r \ge 12$ and $s < \tfrac{1}{2}$).
+
+Our core insight is that the symmetric indefinite rank-$2$ kernel factors algebraically into a \emph{single} asymmetric bilinear form:
+\begin{equation}\label{eq:factorization}
+  s\,\langle f, W f\rangle - (1-s)\,\langle g, W g\rangle
+  = \langle p, W q\rangle, \qquad
+  p := \sqrt{s}\,f + \sqrt{1-s}\,g, \quad
+  q := \sqrt{s}\,f - \sqrt{1-s}\,g,
+\end{equation}
+because symmetry of $W$ cancels the cross terms $\sqrt{s(1-s)}\bigl(\langle g, W f\rangle - \langle f, W g\rangle\bigr) = 0$. Crucially, $p \ge 0$ and $q \ge 0$ hold pointwise \emph{precisely} on the cone
+\begin{equation}\label{eq:cone}
+  \sqrt{1-s}\,|g(x)| \le \sqrt{s}\,f(x) \qquad \text{a.e.}
+\end{equation}
+Once $p, q \ge 0$, the problem reduces to maximizing the \emph{asymmetric bilinear form} $\langle p, W q\rangle$ over $W \in \W_r$. Remarkably, the Motzkin--Straus theorem admits an exact asymmetric bilinear generalization—proved by a new universal neighborhood-averaging identity—and the cone condition~\eqref{eq:cone} turns out to be \emph{exact}: there is a sharp phase transition at $\rho_c = 1$.
+
+\subsection{Statement of Main Theorems}
+
+\begin{theorem}[Exact All-$r$ Bilinear Motzkin--Straus Theorem]\label{thm:bms}
+Let $r \ge 1$ be an integer.
+\begin{enumerate}
+\item[(a)] \textbf{Finite-graph domination.} For every simple $K_{r+1}$-free graph $G = (V, E)$ and every pair of nonnegative vectors $p, q \in \R_{\ge 0}^V$, there exists a partition $V = V_1 \sqcup \cdots \sqcup V_r$ (allowing empty parts) such that the complete $r$-partite graph $K = K_{V_1,\dots,V_r}$ satisfies
+\begin{equation}\label{eq:bms-dom}
+  p^\top A_G q \;\le\; p^\top A_K q.
+\end{equation}
+\item[(b)] \textbf{Regularity-free graphon lift.} For every $K_{r+1}$-free graphon $W \in \W_r$ and every pair of nonnegative functions $p, q \in L^1([0,1], \R_{\ge 0})$, there exists a measurable partition $[0,1] = V_1 \sqcup \cdots \sqcup V_r$ such that the complete $r$-partite graphon $W^* = \mathbf{1}_{\{(x,y) : c(x) \ne c(y)\}} \in \W_r^{\mathrm{part}}$ satisfies
+\begin{equation}\label{eq:bms-graphon}
+  \langle p, W q\rangle \;\le\; \langle p, W^* q\rangle.
+\end{equation}
+\item[(c)] \textbf{Bhattacharyya--Hellinger--Motzkin--Straus inequality and exact equality.} With $P = \int_0^1 p$, $Q = \int_0^1 q$, and Bhattacharyya--Hellinger affinity~\cite{Bhattacharyya1943} $H(p,q) := \int_0^1 \sqrt{p(x) q(x)}\,dx$, every $W \in \W_r$ and $p, q \in L^1([0,1], \R_{\ge 0})$ satisfy
+\begin{equation}\label{eq:hellinger}
+  \langle p, W q\rangle \;\le\; P Q - \frac{1}{r}\,H(p,q)^2.
+\end{equation}
+Inequality~\eqref{eq:hellinger} recovers Motzkin--Straus~\cite{MotzkinStraus1965} at $p = q$ and is sharp at every normalized Hellinger affinity $\rho = H(p,q)/\sqrt{PQ} \in [0, 1]$ (for $r \ge 2$). For a finite $K_{r+1}$-free graph $G$ and strictly positive weights $p, q \in \R_{>0}^V$, equality holds in~\eqref{eq:hellinger} if and only if $G$ is a complete $r$-partite graph $K_{V_1,\dots,V_r}$ (with all $r$ parts nonempty) such that $p_i/q_i$ is constant on each part $V_c$ and $\sum_{i \in V_c} \sqrt{p_i q_i} = H(p,q)/r$ for every $c \in \{1,\dots,r\}$.
+\item[(d)] \textbf{Indefinite rank-$2$ domination.} For every $W \in \W_r$ and $f, g \in L^2([0,1])$ with $f \ge 0$ and $|g(x)| \le f(x)$ a.e., there exists $W^* \in \W_r^{\mathrm{part}}$ such that $\langle f, W f\rangle - \langle g, W g\rangle \le \langle f, W^* f\rangle - \langle g, W^* g\rangle$.
+\end{enumerate}
+\end{theorem}
+
+It is natural to ask whether the pointwise cone condition $|g(x)| \le f(x)$ in Theorem~\ref{thm:bms}(d) is merely an artifact of the bilinear factorization~\eqref{eq:factorization}, or whether complete $r$-partite domination persists up to some larger ratio $\max_i |g_i|/f_i \le \rho$ with $\rho > 1$. Our second theorem proves that $\rho_c = 1$ is an \emph{exact phase transition} for every clique number $r \ge 2$, even if we allow arbitrary $r$-partite \emph{subgraphs} (deleting negative-weight cross-edges).
+
+\begin{theorem}[Sharp Indefinite Rank-2 Phase Transition at $\rho_c = 1$]\label{thm:phase}
+For every integer $r \ge 2$ and every real number $\rho > 1$, there exist vectors $f \in \R_{>0}^{r+3}$ and $g \in \R^{r+3}$ on the $K_{r+1}$-free graph $G_r := K_{r-2} \vee C_5$ (with $G_2 = C_5$) satisfying $\max_{v \in V(G_r)} |g_v|/f_v = \rho$ such that
+\begin{equation}\label{eq:phase-strict}
+  \sum_{uv \in E(G_r)} 2(f_u f_v - g_u g_v)
+  \;>\;
+  \max_{c : V(G_r) \to \{1,\dots,r\}} \sum_{\substack{u < v \\ c(u) \ne c(v)}} 2\,\max\bigl(0,\, f_u f_v - g_u g_v\bigr).
+\end{equation}
+In particular, the supremum $\rho_c(r)$ of ratios $\rho$ for which every $K_{r+1}$-free graph admits an $r$-partite (or even $r$-partite subgraph) dominator of $f^\top A_G f - g^\top A_G g$ equals $\rho_c(r) = 1$ identically for all $r \ge 2$.
+\end{theorem}
+
+Applying Theorem~\ref{thm:bms}(b) to the extremal eigenfunctions $(f, g)$ of $m_r(s)$ requires proving that the cone condition~\eqref{eq:cone} holds \emph{automatically} at a global maximizer $W \in \W_r$. By deriving an elementary Rayleigh-quotient ellipse identity on $\W_r$ (requiring no eigenvalue simplicity) and coupling it with Bessel's inequality, Motzkin--Straus, and an iterative $L^\infty$ contraction, we obtain the first unconditional global complete-$r$-partite optimality theorems over all $W \in \W_r$ for $r \ge 3$.
+
+\begin{theorem}[Unconditional Global Complete-$r$-Partite Optimality on $\W_r$]\label{thm:global-mr}
+\begin{enumerate}
+\item[(a)] \textbf{Purely analytic all-$r$ theorem.} For every integer $r \ge 3$ and every $s \in \bigl[1 - \frac{1}{r^2},\, 1\bigr]$,
+\begin{equation}\label{eq:analytic-mr}
+  m_r(s) \;=\; m_r^{\mathrm{part}}(s).
+\end{equation}
+\item[(b)] \textbf{Sharpened exact-$\Q$ global regimes ($3 \le r \le 12$).} For every integer $r \in \{3, 4, \dots, 12\}$ and every $s \in [s_{\mathrm{glob}}(r), 1]$, $m_r(s) = m_r^{\mathrm{part}}(s)$ holds unconditionally over all $W \in \W_r$, where the certified rational thresholds $s_{\mathrm{glob}}(r)$ are listed in Table~\ref{tab:master}:
+\begin{align*}
+  s_{\mathrm{glob}}(3) &= \tfrac{37}{50} = 0.740, &
+  s_{\mathrm{glob}}(4) &= \tfrac{409}{500} = 0.818, &
+  s_{\mathrm{glob}}(5) &= \tfrac{867}{1000} = 0.867, \\
+  s_{\mathrm{glob}}(6) &= \tfrac{901}{1000} = 0.901, &
+  s_{\mathrm{glob}}(7) &= \tfrac{231}{250} = 0.924, &
+  s_{\mathrm{glob}}(8) &= \tfrac{47}{50} = 0.940, \\
+  s_{\mathrm{glob}}(9) &= \tfrac{119}{125} = 0.952, &
+  s_{\mathrm{glob}}(10) &= \tfrac{961}{1000} = 0.961, &
+  s_{\mathrm{glob}}(11) &= \tfrac{967}{1000} = 0.967, \\
+  s_{\mathrm{glob}}(12) &= \tfrac{243}{250} = 0.972. &&
+\end{align*}
+\end{enumerate}
+Both parts are completely self-contained and do not depend on the unconstrained graphon theorem of~\cite{HL2026} or~\cite{BRTU2022}.
+\end{theorem}
+
+Every point $s_r = s_{\mathrm{glob}}(r)$ of Theorem~\ref{thm:global-mr} supplies an \emph{unconditional global supporting hyperplane} $s_r \mu(W) + (1-s_r)\tau(W) \le m_{\mathrm{ub}}(r)$ valid for \emph{every} $W \in \W_r$—strictly stronger than Tur\'an's vertical cutoff $\mu(W) \le 1 - \frac{1}{r}$ in the $(\mu, \tau)$ plane. Intersecting this hyperplane with universal graphon constraints immediately yields the first nontrivial global upper bounds on \emph{unweighted} $K_{r+1}$-free spectral spread $\lambda_1(W) - \lambda_{\min}(W)$.
+
+\begin{theorem}[Unconditional Global Upper Bounds on Unweighted $K_{r+1}$-Free Spectral Spread]\label{thm:spread}
+Let $S(W) := \lambda_1(W) - \lambda_{\min}(W) = \mu(W) + \tau(W)$ denote the normalized unweighted spectral spread of a graphon $W \in \W_0$.
+\begin{enumerate}
+\item[(a)] \textbf{Elementary bounds.} Using only Theorem~\ref{thm:global-mr}(b) and the two-line Hilbert--Schmidt inequality $\mu^2 + \tau^2 \le \mu$ (zero external results), every $K_4$-free graphon $W \in \W_3$ satisfies $S(W) < \frac{553}{500} = 1.106 < \frac{2}{\sqrt{3}}$. Combining Theorem~\ref{thm:global-mr}(b) with the single universal inequality $\mu + 3\tau \le 2$ ($m_\infty(\tfrac{1}{4}) = \tfrac{1}{2}$ from~\cite[Theorem~1]{HL2026}) via linear-programming duality gives
+\[
+  \sup_{W \in \W_3} S(W) \le \frac{532717}{490000} \approx 1.08718, \qquad
+  \sup_{W \in \W_4} S(W) \le \frac{1298823}{1136000} \approx 1.14333 < \frac{2}{\sqrt{3}}.
+\]
+\item[(b)] \textbf{Exact $3$-arc Hou--Lu intersection ($3 \le r \le 11$).} Combining Theorem~\ref{thm:global-mr}(b) with the unconstrained joint eigenvalue boundary $\partial\Gam_\infty$ of Hou and Lu~\cite[Theorem~3]{HL2026}, every $K_{r+1}$-free graphon $W \in \W_r$ satisfies $S(W) \le U_{\mathrm{HL}}(r)$ for all $3 \le r \le 11$, where the exact rational upper bounds $U_{\mathrm{HL}}(r)$ in Table~\ref{tab:master} strictly beat both $\frac{2}{\sqrt{3}} \approx 1.15470$ and the naive Tur\'an--Hou--Lu intersection ($\mu \le 1 - \frac{1}{r}$ with $\partial\Gam_\infty$). In particular, for $K_4$-free and $K_5$-free graphons,
+\begin{equation}\label{eq:k4-k5-spread}
+  \sup_{W \in \W_3} S(W) \;\le\; \frac{26971}{25000} = 1.07884, \qquad
+  \sup_{W \in \W_4} S(W) \;\le\; \frac{111611}{100000} = 1.11611,
+\end{equation}
+closing $74.74\%$ and $49.89\%$, respectively, of the gaps from $\frac{2}{\sqrt{3}}$ to the complete $r$-partite benchmarks $S_{\mathrm{II}}(3) = \frac{6+4\sqrt{6}}{15} \approx 1.05320$ and $S_{\mathrm{II}}(4) = \frac{3+2\sqrt{3}}{6} \approx 1.07735$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Dependency Matrix and Attribution]\label{rem:deps}
+To maintain an exact dependency boundary: Theorems~\ref{thm:bms}, \ref{thm:phase}, \ref{thm:global-mr}(a), \ref{thm:global-mr}(b), and the Hilbert--Schmidt bound $S(W) < 1.106$ in Theorem~\ref{thm:spread}(a) are \emph{completely self-contained} within this manuscript (including a self-contained proof in Proposition~\ref{prop:part-boundary} of the complete-$r$-partite boundary $\partial\Gam_r^{\mathrm{part}} \subseteq \FamI \cup \FamII$, originally analyzed in~\cite{Eriksson2026Partite}, together with exact quadratic discriminants, rational Rayleigh witnesses, and exact rational 2D $(s, \tau)$ interval arithmetic). Only the LP duality ($\mu + 3\tau \le 2$) in Theorem~\ref{thm:spread}(a) and the unconstrained upper envelope~\eqref{eq:hl-3arc} in Theorem~\ref{thm:spread}(b) invoke Theorems~1 and~3 of Hou and Lu~\cite{HL2026}; in particular, Theorem~\ref{thm:spread}(b) does \emph{not} rely on any crossing-point lemma for $k_c$ from~\cite{HL2026}, certifying the looped-path branch directly across all of $(1, k_0(r)]$.
+\end{remark}
+
+%======================================================================
+\section{Phase Diagram and Quantitative Summary}\label{sec:summary}
+%======================================================================
+
+Figure~\ref{fig:phase-global} displays the global $(r, s)$ phase diagram of $K_{r+1}$-free weighted spectral spread, incorporating the newly certified unconditional global complete-$r$-partite regimes $[s_{\mathrm{glob}}(r), 1]$ and $[1 - 1/r^2, 1]$ of Theorem~\ref{thm:global-mr} alongside the universal $[0, \tfrac{1}{4}]$ rigidity zone and the $\Paw_r$ non-partite breakout zone ($r \ge 12$, $s \in (s_0(r), \tfrac{1}{2})$) of~\cite{Eriksson2026Partite}. Figure~\ref{fig:k4-plane} illustrates the $K_4$-free ($r = 3$) geometry in the $(\mu, \tau)$ joint eigenvalue plane, showing how the bilinear Motzkin--Straus supporting hyperplane $0.74\mu + 0.26\tau \le 0.585434$ slices off $74.74\%$ of the gap between $\frac{2}{\sqrt{3}}$ and $S_{\mathrm{II}}(3)$. Table~\ref{tab:master} compiles all exact rational certificates for $3 \le r \le 12$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.96]
+  \draw[->, thick] (0,0) -- (11.5,0) node[right] {$r$ (clique number)};
+  \draw[->, thick] (0,0) -- (0,6.4) node[above] {$s$};
+
+  \fill[blue!12] (0,0) rectangle (10.8,1.5);
+  \fill[blue!18] (0,1.5) rectangle (0.35,6.0);
+  \fill[gray!10] (0.35,1.5) rectangle (10.8,6.0);
+
+  \fill[teal!22]
+    (1.0,4.440) -- (2.0,4.908) -- (3.0,5.202) -- (4.0,5.406) -- (5.0,5.544)
+    -- (6.0,5.640) -- (7.0,5.712) -- (8.0,5.766) -- (9.0,5.802) -- (10.0,5.832)
+    -- (10.8,5.850) -- (10.8,6.0) -- (1.0,6.0) -- cycle;
+
+  \fill[teal!42]
+    (1.0,5.333) -- (2.0,5.625) -- (3.0,5.760) -- (4.0,5.833) -- (5.0,5.878)
+    -- (6.0,5.906) -- (7.0,5.926) -- (8.0,5.940) -- (9.0,5.950) -- (10.0,5.958)
+    -- (10.8,5.964) -- (10.8,6.0) -- (1.0,6.0) -- cycle;
+
+  \fill[red!30]
+    (9.45,3.0) -- (10.0,2.979) -- (10.8,2.940) -- (10.8,3.0) -- cycle;
+
+  \draw[blue!70!black, thick] (0,1.5) -- (10.8,1.5);
+  \draw[black!55, dashed] (0,3.0) -- (10.8,3.0);
+  \draw[teal!70!black, very thick]
+    (1.0,4.440) -- (2.0,4.908) -- (3.0,5.202) -- (4.0,5.406) -- (5.0,5.544)
+    -- (6.0,5.640) -- (7.0,5.712) -- (8.0,5.766) -- (9.0,5.802) -- (10.0,5.832);
+  \draw[teal!40!black, thick, densely dashed]
+    (1.0,5.333) -- (2.0,5.625) -- (3.0,5.760) -- (4.0,5.833) -- (5.0,5.878)
+    -- (6.0,5.906) -- (7.0,5.926) -- (8.0,5.940) -- (9.0,5.950) -- (10.0,5.958);
+  \draw[red!70!black, thick] (9.45,3.0) -- (10.0,2.979) -- (10.8,2.940);
+
+  \foreach \x/\y in {1.0/4.440, 2.0/4.908, 3.0/5.202, 4.0/5.406, 5.0/5.544,
+                     6.0/5.640, 7.0/5.712, 8.0/5.766, 9.0/5.802, 10.0/5.832} {
+    \fill[teal!70!black] (\x,\y) circle (1.8pt);
+  }
+
+  \foreach \r in {2,3,4,5,6,7,8,9,10,11,12} {
+    \draw (\r-2, 0.08) -- (\r-2, -0.08) node[below, font=\small] {$\r$};
+  }
+  \foreach \sv/\lab in {0/0, 1.5/$\frac{1}{4}$, 3.0/$\frac{1}{2}$, 4.5/$\frac{3}{4}$, 6.0/$1$} {
+    \draw (0.08, \sv) -- (-0.08, \sv) node[left, font=\small] {\lab};
+  }
+
+  \node[font=\small, blue!60!black] at (5.6, 0.75) {Global rigidity $m_r(s) = \frac{1}{2}$ (all $W \in \W_r$)};
+  \node[font=\small, teal!55!black, align=center] at (5.9, 5.02) {\textbf{Theorem~\ref{thm:global-mr}(b):} $m_r(s) = m_r^{\mathrm{part}}(s)$ on $[s_{\mathrm{glob}}(r),1]$};
+  \node[font=\footnotesize, teal!35!black] at (5.8, 6.24) {Analytic bound $s \ge 1 - 1/r^2$ (Theorem~\ref{thm:global-mr}(a))};
+  \draw[->, thin, teal!35!black] (5.8, 6.10) -- (5.8, 5.91);
+  \node[font=\small, black!65, align=center] at (4.8, 2.38) {Open intermediate strip\\(global optimality of $\W_r^{\mathrm{part}}$ / $\Paw_r$)};
+  \node[font=\footnotesize, red!70!black, anchor=west] at (7.1, 2.48) {$\Paw_r$ breakout ($r \ge 12$)};
+  \draw[->, thin, red!70!black] (9.55, 2.60) -- (10.1, 2.96);
+  \node[font=\footnotesize, black!60, anchor=west] at (0.45, 3.22) {unweighted spread ($s=\tfrac{1}{2}$)};
+\end{tikzpicture}
+\caption{Global $(r, s)$ phase diagram of $K_{r+1}$-free weighted spectral spread $m_r(s)$. Theorem~\ref{thm:global-mr} certifies unconditional global complete-$r$-partite optimality $m_r(s) = m_r^{\mathrm{part}}(s)$ on $[1 - 1/r^2, 1]$ for all $r \ge 3$ (dark teal, purely analytic) and on the sharpened bootstrap zone $[s_{\mathrm{glob}}(r), 1]$ for $3 \le r \le 12$ (light teal), starting at $s_{\mathrm{glob}}(3) = 0.740$.}
+\label{fig:phase-global}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[->, thick] (0,0) -- (8.5,0) node[right] {$\mu = \lambda_1(W)$};
+  \draw[->, thick] (0,0) -- (0,5.9) node[above] {$\tau = -\lambda_{\min}(W)$};
+
+  \begin{scope}
+    \clip (0,0) rectangle (8.2,5.6);
+
+    \fill[gray!12]
+      (0,0) -- (1.00,4.50) -- (2.38,4.03) -- (3.54,3.56) -- (3.70,3.48)
+      -- (4.33,3.18) -- (5.32,2.66) -- (6.58,1.87) -- (7.38,1.28) -- (8.2,0.7) -- (8.2,0) -- cycle;
+
+    \fill[teal!16]
+      (0,0) -- (1.00,4.50) -- (2.38,4.03) -- (3.54,3.56) -- (3.70,3.48)
+      -- (4.33,1.87) -- (4.33,0) -- cycle;
+
+    \fill[blue!18]
+      (0,0) -- (1.00,4.50) -- (2.38,3.82) -- (3.76,2.97) -- (4.33,1.50) -- (4.33,0) -- cycle;
+
+    \draw[black, very thick]
+      (1.00,4.50) -- (2.38,4.03) -- (3.54,3.56) -- (3.70,3.48)
+      -- (4.33,3.18) -- (5.32,2.66) -- (6.58,1.87) -- (7.38,1.28) -- (8.2,0.7);
+
+    \draw[blue!75!black, thick]
+      (1.00,4.50) -- (2.38,3.82) -- (3.76,2.97) -- (4.33,1.50);
+
+    \draw[orange!85!black, thick, dashed] (4.333, 0) -- (4.333, 5.6);
+    \draw[teal!70!black, very thick] (2.80, 5.80) -- (5.00, 0.17);
+    \draw[red!70!black, thick, densely dotted] (1.60, 5.38) -- (6.20, 1.24);
+    \draw[blue!55!black, thin, densely dotted] (1.60, 4.92) -- (6.20, 0.78);
+  \end{scope}
+
+  \fill[black] (1.00,4.50) circle (2.2pt) node[above left, font=\footnotesize] {$K_{1/2,1/2}$};
+  \fill[red!75!black] (3.704,3.485) circle (2.5pt);
+  \fill[orange!85!black] (4.333,3.184) circle (2.2pt);
+  \fill[blue!75!black] (3.76,2.97) circle (2.2pt);
+  \fill[blue!75!black] (4.333,1.50) circle (2.2pt) node[below right, font=\footnotesize] {$T_3$};
+
+  \node[font=\footnotesize, red!75!black, anchor=west] at (4.55, 4.45) {\textbf{BMS $\cap$ HL:} $S \le 1.07884$};
+  \draw[->, thin, red!75!black] (4.52, 4.40) -- (3.77, 3.55);
+
+  \node[font=\footnotesize, orange!75!black, anchor=west] at (4.70, 3.70) {Naive Tur\'an $\cap$ HL: $1.09359$};
+  \draw[->, thin, orange!75!black] (4.68, 3.65) -- (4.38, 3.23);
+
+  \node[font=\footnotesize, teal!65!black, anchor=west, align=left] at (5.08, 0.75) {BMS hyperplane\\$0.74\mu + 0.26\tau \le 0.585434$};
+  \draw[->, thin, teal!65!black] (5.05, 0.85) -- (4.78, 0.75);
+
+  \node[font=\footnotesize, black, anchor=west] at (5.65, 2.85) {$\partial\Gam_\infty$ (Hou--Lu~\cite{HL2026})};
+  \node[font=\footnotesize, blue!70!black] at (2.15, 2.05) {$\Gam_3^{\mathrm{part}}$ ($S_{\mathrm{II}}(3) \approx 1.05320$)};
+
+  \foreach \m/\x in {0.50/1, 0.60/3, 0.70/5, 0.80/7} {
+    \draw (\x, 0.08) -- (\x, -0.08) node[below, font=\small] {$\m$};
+  }
+  \foreach \t/\y in {0.30/0.9, 0.40/2.7, 0.50/4.5} {
+    \draw (0.08, \y) -- (-0.08, \y) node[left, font=\small] {$\t$};
+  }
+\end{tikzpicture}
+\caption{$K_4$-free ($r = 3$) joint eigenvalue geometry in the $(\mu, \tau)$ plane. Intersecting the exact bilinear Motzkin--Straus supporting hyperplane $0.74\mu + 0.26\tau \le 0.585434$ (Theorem~\ref{thm:global-mr}(b)) with the unconstrained Hou--Lu boundary $\partial\Gam_\infty$ yields $\mu + \tau \le 26971/25000 = 1.07884$, closing $74.74\%$ of the gap between $\frac{2}{\sqrt{3}} \approx 1.15470$ and $S_{\mathrm{II}}(3) \approx 1.05320$.}
+\label{fig:k4-plane}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact rational certificates for $3 \le r \le 12$: global complete-$r$-partite threshold $s_{\mathrm{glob}}(r)$ (Theorem~\ref{thm:global-mr}(b)) vs.\ the analytic bound $1 - 1/r^2$ (Theorem~\ref{thm:global-mr}(a)), certified upper bound $m_{\mathrm{ub}}(r) \ge m_r^{\mathrm{part}}(s_{\mathrm{glob}}(r))$, elementary LP bound $U_{\mathrm{elem}}(r)$, exact $3$-arc Hou--Lu bound $U_{\mathrm{HL}}(r)$ (Theorem~\ref{thm:spread}(b)), naive Tur\'an--Hou--Lu benchmark $U_{\mathrm{naive}}(r)$, complete-$r$-partite spread $S_{\mathrm{part}}(r)$~\cite{Eriksson2026Partite}, gap closure $(\frac{2}{\sqrt{3}} - U_{\mathrm{HL}})/(\frac{2}{\sqrt{3}} - S_{\mathrm{part}})$, and exact 2D Bernstein box count.}
+\label{tab:master}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}rccccrrrrrr@{}}
+\toprule
+$r$ & $s_{\mathrm{glob}}(r)$ & $1 - \frac{1}{r^2}$ & $m_{\mathrm{ub}}(r)$ & $U_{\mathrm{elem}}(r)$ & $U_{\mathrm{HL}}(r)$ & $U_{\mathrm{naive}}(r)$ & Gain & $S_{\mathrm{part}}(r)$ & Gap \% & Boxes \\
+\midrule
+$3$  & $37/50$    & $0.8889$ & $0.585434$ & $1.08718$ & $\mathbf{1.07884}$ & $1.09359$ & $+0.01475$ & $1.05320$ & $74.74\%$ & $3$ \\
+$4$  & $409/500$  & $0.9375$ & $0.662823$ & $1.14333$ & $\mathbf{1.11611}$ & $1.12500$ & $+0.00889$ & $1.07735$ & $49.89\%$ & $4$ \\
+$5$  & $867/1000$ & $0.9600$ & $0.722779$ & $1.18053$ & $\mathbf{1.13291}$ & $1.13723$ & $+0.00432$ & $1.09122$ & $34.33\%$ & $8$ \\
+$6$  & $901/1000$ & $0.9722$ & $0.768951$ & $1.20657$ & $\mathbf{1.14011}$ & $1.14393$ & $+0.00382$ & $1.10023$ & $26.79\%$ & $13$ \\
+$7$  & $231/250$  & $0.9796$ & $0.803887$ & $1.22544$ & $\mathbf{1.14675}$ & $1.14915$ & $+0.00240$ & $1.10656$ & $16.51\%$ & $17$ \\
+$8$  & $47/50$    & $0.9844$ & $0.830676$ & $1.23962$ & $\mathbf{1.15065}$ & $1.15208$ & $+0.00143$ & $1.11125$ & $9.32\%$  & $19$ \\
+$9$  & $119/125$  & $0.9877$ & $0.852005$ & $1.25072$ & $\mathbf{1.15290}$ & $1.15367$ & $+0.00077$ & $1.11487$ & $4.52\%$  & $19$ \\
+$10$ & $961/1000$ & $0.9900$ & $0.869106$ & $1.25957$ & $\mathbf{1.15410}$ & $1.15444$ & $+0.00034$ & $1.11774$ & $1.63\%$  & $18$ \\
+$11$ & $967/1000$ & $0.9917$ & $0.882315$ & $1.26661$ & $\mathbf{1.15460}$ & $1.15469$ & $+0.00009$ & $1.12008$ & $0.29\%$  & $27$ \\
+$12$ & $243/250$  & $0.9931$ & $0.893498$ & $1.27251$ & ---                & $1.15470$ & ---        & $1.12268$ & ---       & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Proof of the Bilinear Motzkin--Straus Theorem (Theorem~\ref{thm:bms})}\label{sec:bms}
+%======================================================================
+
+The engine behind Theorem~\ref{thm:bms} is an exact algebraic identity valid for \emph{every} simple graph $G = (V, E)$—requiring neither $K_{r+1}$-freeness nor nonnegativity of $(p, q)$. Given $p, q \in \R^V$, write $P := \sum_{v \in V} p_v$, $Q := \sum_{v \in V} q_v$, $x_v := (A_G p)_v = \sum_{u \in N(v)} p_u$, and $y_v := (A_G q)_v = \sum_{u \in N(v)} q_u$, where $N(v) = \{u \in V : uv \in E\}$ is the open neighborhood of $v$ and $\overline{N}(v) := V \setminus N(v)$ is its complement (including $v$). For each vertex $v \in V$, define the \emph{neighborhood-contraction surplus}
+\begin{equation}\label{eq:delta-v}
+  \Delta_G(v) \;:=\; \sum_{u \in \overline{N}(v)} \bigl[p_u (y_v - y_u) + q_u (x_v - x_u)\bigr]
+  \;+\; \sum_{u, w \in \overline{N}(v)} A_{uw}\, p_u q_w.
+\end{equation}
+Suppose we modify $G$ into a graph $H$ by making $\overline{N}(v)$ an independent set, connecting every vertex of $\overline{N}(v)$ to every vertex of $N(v)$, and replacing the induced subgraph $G[N(v)]$ by a new graph $H'$ on $N(v)$. Direct inclusion--exclusion yields the following step identity.
+
+\begin{lemma}[Neighborhood Step Identity]\label{lem:step}
+Let $G = (V, E)$ be a simple graph, $v \in V$, $p, q \in \R^V$, and let $H$ be any simple graph on $V$ such that the non-neighborhood complement $\overline{N}(v) := V \setminus N(v)$ is independent in $H$ and $H$ contains all edges between $V \setminus N(v)$ and $N(v)$. Then
+\begin{equation}\label{eq:step}
+  p^\top A_H q - p^\top A_G q \;=\; \Delta_G(v) \;+\; \bigl(p_{N(v)}^\top A_{H[N(v)]} q_{N(v)} - p_{N(v)}^\top A_{G[N(v)]} q_{N(v)}\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Partition $V \times V$ into $N(v) \times N(v)$ and its complement $\Omega_v := (V \times V) \setminus (N(v) \times N(v))$. On $N(v) \times N(v)$, $p^\top A_H q - p^\top A_G q$ equals the bracketed term in~\eqref{eq:step}. On $\Omega_v$, the adjacency entries of $H$ are $1$ on $\overline{N}(v) \times N(v)$ and $N(v) \times \overline{N}(v)$ and $0$ on $\overline{N}(v) \times \overline{N}(v)$, so
+\[
+  \sum_{(i,j) \in \Omega_v} (A_H)_{ij} p_i q_j
+  = \sum_{u \in \overline{N}(v)} \bigl(p_u y_v + q_u x_v\bigr).
+\]
+By inclusion--exclusion on $\Omega_v = (\overline{N}(v) \times V) \cup (V \times \overline{N}(v))$ with overlap $\overline{N}(v) \times \overline{N}(v)$,
+\[
+  \sum_{(i,j) \in \Omega_v} A_{ij} p_i q_j
+  = \sum_{u \in \overline{N}(v)} p_u y_u + \sum_{u \in \overline{N}(v)} q_u x_u
+  - \sum_{u, w \in \overline{N}(v)} A_{uw} p_u q_w.
+\]
+Subtracting the second equation from the first yields exactly $\Delta_G(v)$ in~\eqref{eq:delta-v}.
+\end{proof}
+
+In the symmetric case $p = q$, picking $v \in \arg\max x_v$ makes $x_v - x_u \ge 0$ termwise and hence $\Delta_G(v) \ge 0$ trivially. When $p \ne q$, $x_v$ and $y_v$ can attain their maxima at different vertices, so no single vertex needs to satisfy both $x_v \ge x_u$ and $y_v \ge y_u$. Averaging $\Delta_G(v)$ against the explicit positive weight $Q p_v + P q_v$ resolves this completely via an exact cancellation.
+
+\begin{lemma}[Universal Neighborhood-Averaging Identity]\label{lem:avg}
+For every simple graph $G = (V, E)$ and every $p, q \in \R^V$,
+\begin{equation}\label{eq:avg-id}
+  \sum_{v \in V} (Q p_v + P q_v)\,\Delta_G(v)
+  \;=\; \sum_{(u, v) \in V^2} A_{uv}\,\Bigl[Q\, p_u p_v \sum_{w \in \overline{N}(u) \cap \overline{N}(v)} q_w
+  \;+\; P\, q_u q_v \sum_{w \in \overline{N}(u) \cap \overline{N}(v)} p_w\Bigr].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\bar{A}_{vu} := 1 - A_{vu} = \mathbf{1}_{\{u \in \overline{N}(v)\}}$ (symmetric in $u, v$). Split the left-hand side of~\eqref{eq:avg-id} into $T_1 + T_2$ according to the two sums in~\eqref{eq:delta-v}.
+
+For $T_1$, expand $(Q p_v + P q_v)\bigl(p_u(y_v - y_u) + q_u(x_v - x_u)\bigr)$ into four sums:
+\begin{align*}
+  T_1 &= Q \sum_{v, u} \bar{A}_{vu} p_v p_u (y_v - y_u)
+       + Q \sum_{v, u} \bar{A}_{vu} p_v q_u (x_v - x_u) \\
+      &\quad + P \sum_{v, u} \bar{A}_{vu} q_v p_u (y_v - y_u)
+       + P \sum_{v, u} \bar{A}_{vu} q_v q_u (x_v - x_u).
+\end{align*}
+The first and fourth sums vanish identically by antisymmetry under $u \leftrightarrow v$. For the second sum, substituting $\bar{A}_{vu} = 1 - A_{vu}$ gives
+\begin{align*}
+  \sum_{v, u} (1 - A_{vu}) p_v q_u (x_v - x_u)
+  &= Q \sum_v p_v x_v - P \sum_u q_u x_u - \sum_{v, u} A_{vu} p_v x_v q_u + \sum_{v, u} A_{vu} p_v q_u x_u \\
+  &= Q \sum_v p_v x_v - P\,(p^\top A_G q) - \sum_v p_v x_v y_v + \sum_u q_u x_u^2,
+\end{align*}
+using $\sum_u q_u x_u = p^\top A_G q$, $\sum_u A_{vu} q_u = y_v$, and $\sum_v A_{vu} p_v = x_u$. By symmetry ($p \leftrightarrow q$, $x \leftrightarrow y$, noting $q^\top A_G p = p^\top A_G q$), the third sum equals $P \sum_v q_v y_v - Q\,(p^\top A_G q) - \sum_v q_v y_v x_v + \sum_u p_u y_u^2$.
+
+For $T_2$, set $O_z(u, w) := \sum_{v \in V} \bar{A}_{vu} \bar{A}_{vw} z_v = \sum_{v \in \overline{N}(u) \cap \overline{N}(w)} z_v$. Reordering sums gives
+\[
+  T_2 = Q \sum_{u, w} A_{uw} p_u q_w O_p(u, w) + P \sum_{u, w} A_{uw} p_u q_w O_q(u, w).
+\]
+Expanding $\bar{A}_{vu}\bar{A}_{vw} = 1 - A_{vu} - A_{vw} + A_{vu} A_{vw}$ inside $O_p(u, w)$ yields
+\[
+  \sum_{u, w} A_{uw} p_u q_w O_p(u, w)
+  = P\,(p^\top A_G q) - \sum_u p_u x_u y_u - \sum_w q_w x_w^2
+    + \sum_{u, v, w} A_{uw} A_{vu} A_{vw} p_u p_v q_w,
+\]
+since $\sum_w A_{uw} q_w = y_u$, $\sum_v A_{vu} p_v = x_u$, and $\sum_{u, v} A_{uw} A_{vw} p_u p_v = x_w^2$. Adding the $Q$-coefficients of $T_1$ and $T_2$, the terms $\pm P\,(p^\top A_G q)$ and $\pm \sum_w q_w x_w^2$ cancel identically, leaving
+\begin{align*}
+  Q \Bigl(Q \sum_u p_u x_u &- 2 \sum_u p_u x_u y_u + \sum_{u,v,w} A_{uv} A_{uw} A_{vw} p_u p_v q_w\Bigr) \\
+  &= Q \sum_{u, v} A_{uv} p_u p_v \sum_w (1 - A_{uw} - A_{vw} + A_{uw} A_{vw}) q_w
+   = Q \sum_{u, v} A_{uv} p_u p_v O_q(u, v),
+\end{align*}
+using $\sum_{u,v} A_{uv} p_u p_v (A_{uw} + A_{vw}) q_w = 2 \sum_u p_u x_u y_u$ by symmetry of $A_{uv} p_u p_v$ in $(u, v)$. Adding the symmetric $P$-coefficient ($p \leftrightarrow q$) yields~\eqref{eq:avg-id}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bms}]
+\emph{(a) Finite-graph domination.} We induct on $r \ge 1$. For $r = 1$, a $K_2$-free graph has no edges, so $p^\top A_G q = 0 = p^\top A_{K_{V}} q$. Now let $r \ge 2$ and assume the claim holds for $r - 1$. If $P = 0$ or $Q = 0$, then $p = 0$ or $q = 0$ identically and $p^\top A_G q = 0$, trivial. Otherwise $P > 0$ and $Q > 0$. Because $p, q \ge 0$, every term on the right-hand side of Lemma~\ref{lem:avg} is nonnegative, while the weights $w_v := Q p_v + P q_v \ge 0$ satisfy $\sum_{v \in V} w_v = 2PQ > 0$. Consequently, there exists a vertex $v \in V$ with $\Delta_G(v) \ge 0$.
+
+Since $G$ is $K_{r+1}$-free, the induced subgraph $G[N(v)]$ is $K_r$-free. By the induction hypothesis applied to $(G[N(v)], p_{N(v)}, q_{N(v)})$, there exists a complete $(r-1)$-partite graph $H'$ on $N(v)$ with parts $V_1, \dots, V_{r-1}$ such that $p_{N(v)}^\top A_{G[N(v)]} q_{N(v)} \le p_{N(v)}^\top A_{H'} q_{N(v)}$. Setting $V_r := \overline{N}(v)$ and letting $K := K_{V_1,\dots,V_r}$ (whose restriction to $N(v)$ is $H'$ and which connects all of $V_r$ to all of $N(v)$), Lemma~\ref{lem:step} gives
+\[
+  p^\top A_K q - p^\top A_G q = \Delta_G(v) + \bigl(p_{N(v)}^\top A_{H'} q_{N(v)} - p_{N(v)}^\top A_{G[N(v)]} q_{N(v)}\bigr) \ge 0.
+\]
+
+\medskip
+\noindent\emph{(b) Regularity-free graphon lift.} Let $W \in \W_r$ and $p, q \in L^1([0,1], \R_{\ge 0})$. Define the symmetric measurable support indicator $\widetilde{W}(x,y) := \mathbf{1}_{\{W(x,y) > 0\}}$. Since $0 \le W \le \widetilde{W} \le 1$ and $p, q \ge 0$, we have $\langle p, W q\rangle \le \langle p, \widetilde{W} q\rangle$. Moreover, $\prod_{1 \le i < j \le r+1} \widetilde{W}(x_i, x_j) = 1$ if and only if $\prod_{1 \le i < j \le r+1} W(x_i, x_j) > 0$; since $W \ge 0$ and $t(K_{r+1}, W) = 0$, this set has Lebesgue measure zero in $[0,1]^{r+1}$, whence $t(K_{r+1}, \widetilde{W}) = 0$.
+
+We now induct on $r \ge 1$ directly for $\{0, 1\}$-valued graphons $\widetilde{W} \in \W_r$. For $r = 1$, $t(K_2, \widetilde{W}) = \iint \widetilde{W} = 0$ implies $\widetilde{W} = 0$ a.e., so $\langle p, \widetilde{W} q\rangle = 0$ is dominated by the empty $1$-partite graphon $W^* \equiv 0$. For $r \ge 2$, if $P = \int p = 0$ or $Q = \int q = 0$, the claim is trivial; assume $P, Q > 0$. For each $v \in [0,1]$, set $N(v) := \{u \in [0,1] : \widetilde{W}(v, u) = 1\}$ and $\overline{N}(v) := [0,1] \setminus N(v)$. By Fubini's theorem,
+\[
+  0 = t(K_{r+1}, \widetilde{W}) = \int_0^1 \left(\int_{N(v)^r} \prod_{1 \le i < j \le r} \widetilde{W}(x_i, x_j)\,dx_1 \cdots dx_r\right) dv,
+\]
+so there exists a null set $\mathcal{N}_0 \subset [0,1]$ such that for every $v \notin \mathcal{N}_0$, the restricted $\{0,1\}$-graphon $\widetilde{W}_v(x, y) := \widetilde{W}(x, y)\,\mathbf{1}_{N(v)}(x)\,\mathbf{1}_{N(v)}(y)$ satisfies $t(K_r, \widetilde{W}_v) = 0$.
+
+Since $p, q \in L^1([0,1])$ and $0 \le \widetilde{W} \le 1$, every triple integral in the continuous analogue of Lemma~\ref{lem:avg} is absolutely integrable; repeating the exact algebraic rearrangement of Lemma~\ref{lem:avg} via Fubini's theorem yields
+\begin{align*}
+  \int_0^1 &(Q p(v) + P q(v))\,\Delta_{\widetilde{W}}(v)\,dv \\
+  &= \iint_{[0,1]^2} \widetilde{W}(u,v)\,\Bigl[Q\, p(u) p(v)\int_{\overline{N}(u) \cap \overline{N}(v)} q + P\, q(u) q(v)\int_{\overline{N}(u) \cap \overline{N}(v)} p\Bigr]\,du\,dv \ge 0.
+\end{align*}
+Because $w(v) := Q p(v) + P q(v) \ge 0$ satisfies $\int_0^1 w(v)\,dv = 2PQ > 0$, the measurable set $S_+ := \{v \in [0,1] : w(v) > 0 \text{ and } \Delta_{\widetilde{W}}(v) \ge 0\}$ has strictly positive Lebesgue measure (otherwise $\Delta_{\widetilde{W}} < 0$ a.e.\ on $\{w > 0\}$, forcing the integral to be strictly negative). Since $\lambda(\mathcal{N}_0) = 0$, the set $S_+ \setminus \mathcal{N}_0$ is nonempty. Choose any $v \in S_+ \setminus \mathcal{N}_0$. Then both $\Delta_{\widetilde{W}}(v) \ge 0$ and $t(K_r, \widetilde{W}_v) = 0$ hold. Applying the induction hypothesis to $\widetilde{W}_v$ and $p' = p\,\mathbf{1}_{N(v)}$, $q' = q\,\mathbf{1}_{N(v)}$ yields a measurable partition $[0,1] = U_1 \sqcup \cdots \sqcup U_{r-1}$ whose complete $(r-1)$-partite graphon dominates $\widetilde{W}_v$ on $(p', q')$. Setting $V_c := U_c \cap N(v)$ for $1 \le c \le r-1$ and $V_r := \overline{N}(v)$ defines a measurable partition $[0,1] = V_1 \sqcup \cdots \sqcup V_r$ whose complete $r$-partite graphon $W^*$ satisfies (by the integral form of Lemma~\ref{lem:step})
+\[
+  \langle p, W^* q\rangle - \langle p, \widetilde{W} q\rangle
+  = \Delta_{\widetilde{W}}(v) + \bigl(\langle p', W^* q'\rangle - \langle p', \widetilde{W}_v q'\rangle\bigr) \ge 0.
+\]
+
+\medskip
+\noindent\emph{(c) Bhattacharyya--Hellinger--Motzkin--Straus inequality and equality.} Let $W^* \in \W_r^{\mathrm{part}}$ be the complete $r$-partite dominator from (b) with parts $V_1, \dots, V_r$, and set $P_c := \int_{V_c} p$, $Q_c := \int_{V_c} q$, and $H_c := \int_{V_c} \sqrt{p q}$. By Cauchy--Schwarz on each part $V_c$ and then across the $r$ parts,
+\begin{equation}\label{eq:hellinger-proof}
+  \langle p, W q\rangle
+  \le \langle p, W^* q\rangle
+  = P Q - \sum_{c=1}^r P_c Q_c
+  \le P Q - \sum_{c=1}^r H_c^2
+  \le P Q - \frac{1}{r}\Bigl(\sum_{c=1}^r H_c\Bigr)^2
+  = P Q - \frac{1}{r}\,H(p,q)^2.
+\end{equation}
+For sharpness at any $r \ge 2$ and any $\rho \in [0, 1]$ with $P = Q = 1$, consider $K_r$ on $\{1, \dots, r\}$. Set $p_c = q_c = \frac{\rho}{r}$ for $3 \le c \le r$, and set $(p_1, q_1) = (\alpha, \beta)$, $(p_2, q_2) = (\beta, \alpha)$ where $\alpha, \beta \ge 0$ solve $\alpha + \beta = 1 - \frac{r-2}{r}\rho$ and $\alpha\beta = \frac{\rho^2}{r^2}$. These real nonnegative roots exist for all $\rho \in [0, 1]$ and $r \ge 2$ because the discriminant is $(1 - \frac{r-2}{r}\rho)^2 - \frac{4\rho^2}{r^2} = (1 - \rho)(1 - \frac{r-4}{r}\rho) \ge 0$. Then $P = Q = 1$, $H(p,q) = r\cdot\frac{\rho}{r} = \rho$, and $p^\top A_{K_r} q = 1 - \sum_{c=1}^r p_c q_c = 1 - \frac{\rho^2}{r}$.
+
+For exact equality on a finite $K_{r+1}$-free graph $G$ with $p, q \in \R_{>0}^V$, sufficiency is immediate from~\eqref{eq:hellinger-proof}. Conversely, suppose $p^\top A_G q = PQ - \frac{1}{r} H(p,q)^2$. For every vertex $v \in V$, replacing $G[N(v)]$ by an optimal $(r-1)$-partite graphon $H'$ and taking $K = K_{V_1,\dots,V_r}$ as in part~(a) gives $p^\top A_G q + \Delta_G(v) \le p^\top A_K q \le PQ - \frac{1}{r} H(p,q)^2 = p^\top A_G q$, so $\Delta_G(v) \le 0$ for \emph{every} $v \in V$. Since $\sum_{v \in V} (Q p_v + P q_v)\Delta_G(v) \ge 0$ by Lemma~\ref{lem:avg} and $Q p_v + P q_v > 0$ for all $v \in V$, we obtain $\Delta_G(v) = 0$ for all $v \in V$, and the right-hand side of Lemma~\ref{lem:avg} vanishes identically. Because $p, q > 0$ everywhere, every edge $uv \in E(G)$ therefore satisfies $\overline{N}(u) \cap \overline{N}(v) = \emptyset$; equivalently, non-adjacency in $G$ is a transitive equivalence relation. Thus $G$ is a complete $k$-partite graph $K_{V_1,\dots,V_k}$ with all $k$ parts nonempty and $k \le r$ (since $G$ is $K_{r+1}$-free). Applying~\eqref{eq:hellinger-proof} directly to $G$ yields
+\[
+  PQ - \frac{1}{r} H(p,q)^2 = p^\top A_G q \le PQ - \sum_{c=1}^k H_c^2 \le PQ - \frac{1}{k} H(p,q)^2 \le PQ - \frac{1}{r} H(p,q)^2.
+\]
+Because $H(p,q) > 0$, this forces $k = r$, $H_1 = \cdots = H_r = H(p,q)/r$, and $P_c Q_c = H_c^2$ (hence constant ratio $p_i/q_i$ on each part $V_c$).
+
+\medskip
+\noindent\emph{(d) Indefinite rank-$2$ domination.} Set $p := f + g \ge 0$ and $q := f - g \ge 0$. By symmetry of $W$ and $W^*$, $\langle p, W q\rangle = \langle f, W f\rangle - \langle g, W g\rangle$ and $\langle p, W^* q\rangle = \langle f, W^* f\rangle - \langle g, W^* g\rangle$, so part~(b) applies directly.
+\end{proof}
+
+Observe how the vanishing of the right-hand side of Lemma~\ref{lem:avg} gives an immediate proof that non-adjacency is transitive at equality, recovering Tur\'an's uniqueness theorem as the $p = q$ specialization.
+
+%======================================================================
+\section{Sharp Phase Transition at \texorpdfstring{$\rho_c = 1$}{rho\_c = 1} (Theorem~\ref{thm:phase})}\label{sec:phase}
+%======================================================================
+
+We now prove that Theorem~\ref{thm:bms}(d) fails at every ratio $\rho > 1$ for every clique number $r \ge 2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:phase}]
+\textbf{Step 1: Base case $r = 2$ ($G_2 = C_5$).}
+Fix any real $\rho > 1$. Label $V(C_5) = \{0, 1, 2, 3, 4\}$ cyclically with edges $01, 12, 23, 34, 40$. Define the ratio vector $h = (h_0, h_1, h_2, h_3, h_4)$ by
+\[
+  h_0 := -\frac{1}{\rho}, \qquad
+  h_1 := \rho, \qquad
+  h_2 := -\rho, \qquad
+  h_3 := \frac{1 + \rho}{2}, \qquad
+  h_4 := \frac{1}{\rho}.
+\]
+Since $1 < h_3 < \rho$, we have $\max_{0 \le i \le 4} |h_i| = \rho$. Consider the open interval
+\[
+  I(\rho) := \left(\frac{1 + h_3/\rho}{1 + 1/\rho^2},\; \frac{1 + \rho h_3}{2}\right).
+\]
+Its width is strictly positive for every $\rho > 1$:
+\begin{equation}\label{eq:c5-window}
+  \frac{1 + \rho h_3}{2} - \frac{1 + h_3/\rho}{1 + 1/\rho^2}
+  = \frac{(\rho^2 - 1)(\rho h_3 - 1)}{2(\rho^2 + 1)}
+  = \frac{(\rho^2 - 1)(\rho^2 + \rho - 2)}{4(\rho^2 + 1)} > 0,
+\end{equation}
+because $\rho^2 - 1 > 0$ and $\rho^2 + \rho - 2 = (\rho - 1)(\rho + 2) > 0$. Fix the midpoint $f_4 := \frac{1}{2}\bigl(\frac{1 + h_3/\rho}{1 + 1/\rho^2} + \frac{1 + \rho h_3}{2}\bigr) \in I(\rho)$ (note $f_4 > 0$), set $f_3 := 1$,
+\[
+  \alpha := \Bigl(1 - \frac{h_3}{\rho}\Bigr) f_3 f_4 = \frac{\rho - 1}{2\rho}\,f_4 > 0,
+\]
+and choose any positive $\delta$ satisfying
+\begin{equation}\label{eq:delta-bound}
+  0 < \delta < \frac{\alpha}{1 + h_3/\rho + 2 f_4}.
+\end{equation}
+Set $f := (\delta,\, \alpha/\delta,\, \delta,\, 1,\, f_4) \in \R_{>0}^5$ and $g_i := h_i f_i$ for $0 \le i \le 4$, so $\max_i |g_i|/f_i = \rho$. Let $W_{ij} := f_i f_j - g_i g_j = (1 - h_i h_j) f_i f_j$ and $W_{ij}^+ := \max(0, W_{ij})$. Direct computation of all $\binom{5}{2} = 10$ off-diagonal pairs yields:
+\begin{itemize}
+\item \emph{Three heavy $C_5$ edges ($O(\alpha)$):}
+  $W_{01} = 2\alpha$, $W_{12} = (\rho^2 + 1)\alpha$, $W_{34} = \alpha$.
+\item \emph{Two light $C_5$ edges ($O(\delta)$):}
+  $W_{23} = (1 + \rho h_3)\delta > 0$, $W_{40} = (1 + 1/\rho^2) f_4 \delta > 0$.
+\item \emph{Three non-positive diagonals:}
+  $W_{02} = 0$, $W_{14} = 0$, $W_{13} = -\frac{(\rho - 1)(\rho + 2)}{2}\frac{\alpha}{\delta} < 0$, so $W_{02}^+ = W_{14}^+ = W_{13}^+ = 0$.
+\item \emph{Two light positive diagonals ($O(\delta)$):}
+  $W_{03} = (1 + h_3/\rho)\delta > 0$, $W_{24} = 2 f_4 \delta > 0$.
+\end{itemize}
+Now let $V(C_5) = A \sqcup B$ be any bipartition, and set $\Phi(A, B) := \sum_{u \in A, v \in B} 2 W_{uv}^+$ and $\Phi(C_5) := \sum_{uv \in E(C_5)} 2 W_{uv} = 2\bigl[(3 + \rho^2)\alpha + W_{23} + W_{40}\bigr]$.
+
+\emph{Case 1:} At least one of the three heavy edges $\{01, 12, 34\}$ is not cut by $(A, B)$. Then $(A, B)$ misses at least $\min(W_{01}, W_{12}, W_{34}) = \alpha$ on the heavy edges, cuts at most $W_{23} + W_{40}$ on the light $C_5$ edges, and gains at most $W_{03} + W_{24}$ from all positive diagonals. Hence
+\[
+  \frac{\Phi(C_5) - \Phi(A, B)}{2}
+  \;\ge\; \alpha - (W_{03} + W_{24})
+  \;=\; \alpha - \bigl(1 + h_3/\rho + 2 f_4\bigr)\delta \;>\; 0
+\]
+by~\eqref{eq:delta-bound}.
+
+\emph{Case 2:} All three heavy edges $\{01, 12, 34\}$ are cut by $(A, B)$. Cutting $01$ and $12$ places $0, 2$ in the same part (say $0, 2 \in A$ and $1 \in B$), and cutting $34$ splits $\{3, 4\}$. Exactly two bipartitions remain:
+\begin{itemize}
+\item $A = \{0, 2, 3\},\, B = \{1, 4\}$: the light positive edges cut are $\{40, 24\}$, so
+\[
+  \frac{\Phi(C_5) - \Phi(A, B)}{2} = W_{23} - W_{24} = \bigl(1 + \rho h_3 - 2 f_4\bigr)\delta > 0,
+\]
+because $f_4 < \frac{1 + \rho h_3}{2}$.
+\item $A = \{0, 2, 4\},\, B = \{1, 3\}$: the light positive edges cut are $\{23, 03\}$, so
+\[
+  \frac{\Phi(C_5) - \Phi(A, B)}{2} = W_{40} - W_{03} = \bigl((1 + 1/\rho^2) f_4 - (1 + h_3/\rho)\bigr)\delta > 0,
+\]
+because $f_4 > \frac{1 + h_3/\rho}{1 + 1/\rho^2}$.
+\end{itemize}
+Thus $\Phi(C_5) > \max_{A \sqcup B} \Phi(A, B)$, proving~\eqref{eq:phase-strict} for $r = 2$.
+
+\medskip
+\noindent\textbf{Step 2: Huge-hub lift to all $r \ge 3$ ($G_r = K_{r-2} \vee C_5$).}
+Since $C_5$ is $K_3$-free, the join $G_r = K_{r-2} \vee C_5$ is $K_{r+1}$-free. Write $V(G_r) = V(C_5) \sqcup H$ with $|H| = r - 2$. Retain $(f_i, g_i)_{i=0}^4$ from Step~1, and set $f_u := M$ and $g_u := 0$ for every $u \in H$, where $M > 0$ will be chosen large. Since $|g_u|/f_u = 0 < \rho$, we still have $\max_{v \in V(G_r)} |g_v|/f_v = \rho$. Every edge incident to $H$ has strictly positive weight: $W_{uv} = M^2$ for distinct $u, v \in H$ and $W_{ui} = M f_i \ge M f_{\min}$ for $u \in H$, $i \in V(C_5)$, where $f_{\min} := \min_{0 \le i \le 4} f_i > 0$. Set $C_0 := \sum_{0 \le i < j \le 4} 2 W_{ij}^+$ (independent of $M$) and choose
+\[
+  M \;>\; \max\!\left(f_{\min},\; \frac{C_0}{2 f_{\min}}\right).
+\]
+Consider any $r$-coloring $c : V(G_r) \to \{1, \dots, r\}$. If two vertices of $H$ share a color, or some $u \in H$ shares a color with some $i \in V(C_5)$, then the $r$-partite subgraph misses at least one edge incident to $H$ of weight $\ge 2 \min(M^2, M f_{\min}) = 2 M f_{\min} > C_0$, while the entire $C_5$ contribution of the $r$-partite subgraph is at most $C_0$ (and $G_r$ contains every edge incident to $H$ plus strictly positive $C_5$ weight). Hence such a coloring is strictly worse than $G_r$. Otherwise, the $r - 2$ vertices of $H$ receive $r - 2$ distinct colors disjoint from $c(V(C_5))$. Then all edges incident to $H$ contribute identically to $G_r$ and the $r$-partite subgraph, while $c|_{V(C_5)}$ uses at most $2$ colors—so by Step~1, $G_r$ strictly beats it.
+\end{proof}
+
+%======================================================================
+\section{Extremal Eigenfunction Geometry and Global Optimality (Theorem~\ref{thm:global-mr})}\label{sec:global}
+%======================================================================
+
+To unlock Theorem~\ref{thm:bms}(b) on $\W_r$, we first establish the existence of a global maximizer and prove an exact pointwise ellipse identity for its eigenfunctions without assuming eigenvalue simplicity.
+
+\begin{lemma}[Existence and Rayleigh-Quotient Ellipse Identity on $\W_r$]\label{lem:ellipse}
+Fix $r \ge 2$ and $s \in (0, 1)$.
+\begin{enumerate}
+\item[(a)] There exists a graphon $W \in \W_r$ attaining $m_r(s) = s\,\mu(W) + (1-s)\,\tau(W)$, with unit eigenfunctions $f, g \in L^2([0,1])$ satisfying $Wf = \mu f$ ($f \ge 0$ a.e.), $Wg = -\tau g$, $\|f\|_2 = \|g\|_2 = 1$, and $\langle f, g\rangle = 0$.
+\item[(b)] Any such extremal triple $(W, f, g)$ satisfies the pointwise ellipse identity
+\begin{equation}\label{eq:ellipse}
+  s\,\mu\,f(x)^2 + (1-s)\,\tau\,g(x)^2 \;=\; s\,\mu + (1-s)\,\tau \qquad \text{for a.e.\ } x \in [0,1].
+\end{equation}
+In particular, $f, g \in L^\infty([0,1])$, and after redefining $f, g$ on a null set via $f = \mu^{-1} Wf$ and $g = -\tau^{-1} Wg$ (when $\mu, \tau > 0$), \eqref{eq:ellipse} holds everywhere on $[0,1]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(a)} By Lov\'asz--Szegedy compactness~\cite{LovaszSzegedy2006,Lovasz2012}, the space $(\widetilde{\W}_0, \delta_\square)$ of graphons up to weak isomorphism is compact, and both $t(K_{r+1}, \cdot)$ and the extreme eigenvalues $\lambda_1(\cdot), \lambda_{\min}(\cdot)$ are continuous in $\delta_\square$~\cite[Section~11.6]{Lovasz2012} (see also~\cite[Lemma~4]{BRTU2022}). Hence $\W_r$ is closed in $\delta_\square$ and $s\mu + (1-s)\tau$ attains its supremum at some $W \in \W_r$. Since $W$ is a compact self-adjoint nonnegative kernel, it admits a unit eigenfunction $f \ge 0$ for $\lambda_1(W) = \mu$ (replacing $f$ by $|f|$ cannot decrease $\langle f, W f\rangle$) and a unit eigenfunction $g$ for $\lambda_{\min}(W) = -\tau$; since $\mu \ge m_r(T_r) > 0 > -\tau$ (or $\tau \ge 0$ with $\mu > 0$), $\mu \ne -\tau$ implies $\langle f, g\rangle = 0$.
+
+\medskip
+\noindent\emph{(b)} Let $h \in L^\infty([0,1])$ be any bounded measurable function with $\int_0^1 h(x)\,dx = 0$, and let $|\varepsilon| < (2\|h\|_\infty)^{-1}$ so that $1 + \varepsilon h(x) > \tfrac{1}{2}$ everywhere. Reparametrizing $[0,1]$ by the cumulative distribution function of the probability measure $d\nu_\varepsilon = (1 + \varepsilon h(x))\,dx$ produces a graphon $W_\varepsilon \in \W_0$ whose integral operator is unitarily equivalent to
+\[
+  (T_\varepsilon u)(x) := \int_0^1 W(x, y)\,\sqrt{(1 + \varepsilon h(x))(1 + \varepsilon h(y))}\,u(y)\,dy
+  \qquad \text{on } L^2([0,1], dx).
+\]
+Crucially, $W_\varepsilon$ remains in $\W_r$:
+\[
+  t(K_{r+1}, W_\varepsilon)
+  = \int_{[0,1]^{r+1}} \prod_{1 \le i < j \le r+1} W(x_i, x_j) \prod_{i=1}^{r+1} (1 + \varepsilon h(x_i))\,dx_1 \cdots dx_{r+1} = 0,
+\]
+because the nonnegative integrand $\prod W(x_i, x_j)$ vanishes a.e.\ on $[0,1]^{r+1}$ and $\prod (1 + \varepsilon h(x_i))$ is bounded. Test $T_\varepsilon$ against the fixed unit vectors
+\[
+  f_\varepsilon(x) := \frac{\sqrt{1 + \varepsilon h(x)}\,f(x)}{\|\sqrt{1 + \varepsilon h}\,f\|_2}, \qquad
+  g_\varepsilon(x) := \frac{\sqrt{1 + \varepsilon h(x)}\,g(x)}{\|\sqrt{1 + \varepsilon h}\,g\|_2}.
+\]
+Because $Wf = \mu f$ and $\int f^2 = 1$, expanding in $\varepsilon$ gives
+\begin{align*}
+  \langle f_\varepsilon, T_\varepsilon f_\varepsilon\rangle
+  &= \frac{\iint W(x,y)(1+\varepsilon h(x))(1+\varepsilon h(y)) f(x) f(y)\,dx\,dy}{1 + \varepsilon \int h f^2} \\
+  &= \frac{\mu + 2\varepsilon \mu \int h f^2 + O(\varepsilon^2)}{1 + \varepsilon \int h f^2}
+   = \mu\Bigl(1 + \varepsilon \int_0^1 h f^2\Bigr) + O(\varepsilon^2).
+\end{align*}
+Symmetrically, $-\langle g_\varepsilon, T_\varepsilon g_\varepsilon\rangle = \tau\bigl(1 + \varepsilon \int_0^1 h g^2\bigr) + O(\varepsilon^2)$. By variational characterization of $\lambda_1(W_\varepsilon)$ and $\lambda_{\min}(W_\varepsilon)$ and extremality of $W \in \W_r$,
+\begin{align*}
+  m_r(s) &\;\ge\; s\,\lambda_1(W_\varepsilon) - (1-s)\,\lambda_{\min}(W_\varepsilon)
+          \;\ge\; s\,\langle f_\varepsilon, T_\varepsilon f_\varepsilon\rangle - (1-s)\,\langle g_\varepsilon, T_\varepsilon g_\varepsilon\rangle \\
+         &\;=\; m_r(s) + \varepsilon \int_0^1 h(x)\bigl(s\mu f(x)^2 + (1-s)\tau g(x)^2\bigr)\,dx + O(\varepsilon^2).
+\end{align*}
+Dividing by $\varepsilon \to 0^+$ and $\varepsilon \to 0^-$ forces $\int_0^1 h\bigl(s\mu f^2 + (1-s)\tau g^2\bigr) = 0$ for every $h \in L^\infty([0,1])$ with $\int h = 0$. Therefore $s\mu f(x)^2 + (1-s)\tau g(x)^2$ is constant a.e.; integrating over $[0,1]$ (using $\|f\|_2 = \|g\|_2 = 1$) fixes the constant to $s\mu + (1-s)\tau$.
+\end{proof}
+
+Testing $T_\varepsilon$ against $f_\varepsilon, g_\varepsilon$ bypasses eigenvalue perturbation theory and simplicity hypotheses completely. Next, we assemble the elementary a priori estimates linking $\mu$, $\tau$, and $\|g\|_\infty$.
+
+\begin{lemma}[A Priori Spectral and $L^\infty$ Estimates on $\W_r$]\label{lem:apriori}
+Let $(W, f, g)$ be an extremal triple for $m_r(s)$ ($r \ge 3$, $s \in (\tfrac{1}{2}, 1)$), with $\mu = \lambda_1(W)$ and $\tau = -\lambda_{\min}(W)$. Write $g = g_+ - g_-$ with $g_+, g_- \ge 0$ disjointly supported, $A := \int_0^1 g_+$, $B := \int_0^1 g_-$, and $\bar{f} := \int_0^1 f$. Then:
+\begin{enumerate}
+\item[(i)] $\tau \le \mu \le 1 - \frac{1}{r}$, and $\tau \ge \tau_{\mathrm{lb}}(r, s) := \max\!\left(\frac{1}{r},\; \frac{m_r(s) - s(1 - 1/r)}{1 - s}\right) > 0$, while $\tau \le \frac{1}{2}$.
+\item[(ii)] $A + B \le 1$, $2AB \ge \tau$, and $|A - B| \le \min\!\left(\sqrt{1 - \frac{r}{r-1}\mu},\; \sqrt{1 - 2\tau}\right)$.
+\item[(iii)] $\|g\|_\infty \le \frac{\max(A, B)}{\tau}$.
+\item[(iv)] The bilinear cone condition~\eqref{eq:cone} ($\sqrt{1-s}\,|g(x)| \le \sqrt{s}\,f(x)$ a.e.) is equivalent to
+\begin{equation}\label{eq:g-cone}
+  \|g\|_\infty^2 \;\le\; \frac{s\mu + (1-s)\tau}{(1-s)(\mu + \tau)}.
+\end{equation}
+\item[(v)] \textbf{Iterative ellipse--orthogonality contraction.} Let $\eta := \frac{(1-s)\tau}{s\mu}$ and $f_{\max} := \sqrt{1 + \eta}$. If $\|g\|_\infty \le M$ satisfies $1 - \eta(M^2 - 1) > 0$, then setting $f_{\min}(M) := \sqrt{1 - \eta(M^2 - 1)}$ yields $f_{\min}(M) \le f(x) \le f_{\max}$ a.e.\ and
+\begin{equation}\label{eq:bootstrap-step}
+  \max(A, B) \;\le\; \frac{f_{\max}}{f_{\min}(M) + f_{\max}}, \qquad
+  \|g\|_\infty \;\le\; \frac{1}{\tau}\min\!\left(\alpha_0,\; \frac{f_{\max}}{f_{\min}(M) + f_{\max}}\right),
+\end{equation}
+where $\alpha_0 := \frac{1}{2}\Bigl(1 + \min\bigl(\sqrt{1 - \frac{r}{r-1}\mu},\, \sqrt{1 - 2\tau}\bigr)\Bigr)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(i)} Since $W \ge 0$, $|\langle g, W g\rangle| \le \langle |g|, W |g|\rangle \le \mu$, so $\tau \le \mu$. By Theorem~\ref{thm:bms}(c) with $p = q = f$ (the Motzkin--Straus inequality on $\W_r$),
+\begin{equation}\label{eq:ms-fbar}
+  \mu = \langle f, W f\rangle \le \frac{r-1}{r}\,\bar{f}^2 \le \frac{r-1}{r},
+\end{equation}
+since $\bar{f} \le \|f\|_2 = 1$. Comparing with the Tur\'an graphon $T_r \in \W_r$ ($\mu(T_r) = 1 - \frac{1}{r}$, $\tau(T_r) = \frac{1}{r}$) gives $s\mu + (1-s)\tau = m_r(s) \ge s(1 - \frac{1}{r}) + (1-s)\frac{1}{r}$; substituting $\mu \le 1 - \frac{1}{r}$ forces $\tau \ge \frac{1}{r}$ and also $\tau \ge \frac{m_r(s) - s(1-1/r)}{1-s}$. Finally, $\tau \le \frac{1}{2}$ follows from~(ii) below: $\tau \le 2AB \le \frac{1}{2}(A+B)^2 \le \frac{1}{2}$.
+
+\emph{(ii)} By Cauchy--Schwarz, $A + B = \|g\|_1 \le \|g\|_2 = 1$. Because $0 \le W \le 1$ and $g_+, g_- \ge 0$,
+\[
+  \tau = -\langle g, W g\rangle
+  = -\langle g_+, W g_+\rangle - \langle g_-, W g_-\rangle + 2\langle g_+, W g_-\rangle
+  \le 2\langle g_+, W g_-\rangle \le 2 A B.
+\]
+Hence $(A - B)^2 = (A + B)^2 - 4AB \le 1 - 2\tau$, giving $|A - B| \le \sqrt{1 - 2\tau}$. Simultaneously, since $\{f, g\}$ is orthonormal in $L^2([0,1])$, Bessel's inequality against $\mathbf{1}$ gives
+\[
+  \bar{f}^2 + (A - B)^2 = \langle \mathbf{1}, f\rangle^2 + \langle \mathbf{1}, g\rangle^2 \le \|\mathbf{1}\|_2^2 = 1.
+\]
+Combined with $\bar{f}^2 \ge \frac{r}{r-1}\mu$ from~\eqref{eq:ms-fbar}, this yields $|A - B| \le \sqrt{1 - \frac{r}{r-1}\mu}$.
+
+\emph{(iii)} From $-\tau g(x) = \int_0^1 W(x, y) g_+(y)\,dy - \int_0^1 W(x, y) g_-(y)\,dy$ and $0 \le W \le 1$, we have $\tau g(x) \le \int g_- = B$ and $-\tau g(x) \le \int g_+ = A$ for a.e.\ $x \in [0,1]$, hence $|g(x)| \le \max(A, B)/\tau$ a.e.
+
+\emph{(iv)} Solving the ellipse identity~\eqref{eq:ellipse} for $f(x)^2$ gives $s\mu f(x)^2 = s\mu + (1-s)\tau - (1-s)\tau g(x)^2$. Thus $(1-s) g(x)^2 \le s f(x)^2$ holds if and only if $(1-s)\mu g(x)^2 \le s\mu + (1-s)\tau - (1-s)\tau g(x)^2$, which rearranges directly to~\eqref{eq:g-cone}.
+
+\emph{(v)} From~\eqref{eq:ellipse}, $f(x)^2 = 1 + \eta(1 - g(x)^2)$, so $0 \le g(x)^2 \le M^2$ gives $f_{\min}(M) \le f(x) \le f_{\max}$ a.e. By orthogonality $\langle f, g\rangle = 0$,
+\[
+  f_{\min}(M)\,A \;\le\; \int_{\{g > 0\}} f g \;=\; \int_{\{g < 0\}} f(-g) \;\le\; f_{\max}\,B,
+\]
+and symmetrically $f_{\min}(M)\,B \le f_{\max}\,A$. Adding $f_{\min}(M)\,\max(A, B)$ to both sides of the inequality $f_{\min}(M)\,\max(A, B) \le f_{\max}\,\min(A, B)$ and using $A + B \le 1$ yields $\max(A, B) \le \frac{f_{\max}}{f_{\min}(M) + f_{\max}}$. Since $\max(A, B) = \frac{1}{2}((A+B) + |A-B|) \le \alpha_0$ as well, combining with~(iii) gives~\eqref{eq:bootstrap-step}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:global-mr}]
+Suppose an extremal triple $(W, f, g)$ for $m_r(s)$ satisfies~\eqref{eq:g-cone}. Then by Lemma~\ref{lem:apriori}(iv), $p := \sqrt{s}\,f + \sqrt{1-s}\,g \ge 0$ and $q := \sqrt{s}\,f - \sqrt{1-s}\,g \ge 0$ a.e. Applying Theorem~\ref{thm:bms}(b) produces a complete $r$-partite graphon $W^* \in \W_r^{\mathrm{part}}$ such that
+\begin{align*}
+  m_r(s) &= s\,\langle f, W f\rangle - (1-s)\,\langle g, W g\rangle
+          = \langle p, W q\rangle
+          \le \langle p, W^* q\rangle \\
+         &= s\,\langle f, W^* f\rangle - (1-s)\,\langle g, W^* g\rangle
+          \le s\,\lambda_1(W^*) - (1-s)\,\lambda_{\min}(W^*)
+          \le m_r^{\mathrm{part}}(s),
+\end{align*}
+where the second-to-last inequality uses only $\|f\|_2 = \|g\|_2 = 1$ (without needing $f \perp g$ on $W^*$). Since $m_r(s) \ge m_r^{\mathrm{part}}(s)$ trivially, it suffices to verify~\eqref{eq:g-cone}.
+
+\medskip
+\noindent\textbf{Proof of (a): Purely analytic all-$r$ threshold $s \ge 1 - \frac{1}{r^2}$ ($r \ge 3$).}
+Fix any $r \ge 3$ and $s \in [1 - \frac{1}{r^2}, 1)$. (At $s = 1$, $m_r(1) = m_r^{\mathrm{part}}(1) = 1 - \frac{1}{r}$ by Tur\'an--Motzkin--Straus.) Note that $\frac{1-s}{s} \le \frac{1}{r^2 - 1}$ and $s \ge \frac{8}{9} > \frac{1}{2}$. Comparing with $T_r$ gives $s\mu + (1-s)\tau \ge s\frac{r-1}{r} + \frac{1-s}{r}$, hence by Lemma~\ref{lem:apriori}(i) ($\tau \le \frac{1}{2}$):
+\[
+  1 - \frac{r}{r-1}\mu
+  \;\le\; \frac{r}{r-1}\cdot\frac{1-s}{s}\Bigl(\tau - \frac{1}{r}\Bigr)
+  \;\le\; \frac{r}{r-1}\cdot\frac{1}{r^2 - 1}\Bigl(\frac{1}{2} - \frac{1}{r}\Bigr)
+  \;=\; \frac{r - 2}{2(r-1)^2(r+1)}.
+\]
+We claim $\frac{r-2}{2(r-1)^2(r+1)} \le \frac{1}{32}$ for all $r \ge 3$: clearing denominators gives $16(r - 2) \le (r-1)^2(r+1) = r^3 - r^2 - r + 1$, equivalently $h(r) := r^3 - r^2 - 17r + 33 \ge 0$, which holds since $h(3) = 0$ and $h'(r) = 3r^2 - 2r - 17 \ge 4 > 0$ for all $r \ge 3$. Consequently,
+\[
+  \sqrt{1 - \frac{r}{r-1}\mu} \;\le\; \frac{1}{\sqrt{32}} \;<\; \frac{1}{4},
+  \qquad \alpha_0 \;\le\; \frac{1 + 1/4}{2} \;=\; \frac{5}{8}.
+\]
+Since $\tau \ge \frac{1}{r}$ by Lemma~\ref{lem:apriori}(i), Lemma~\ref{lem:apriori}(iii) yields $\|g\|_\infty \le \frac{5}{8} r$, so $\|g\|_\infty^2 \le \frac{25}{64} r^2$. On the other hand, since $s > \frac{1}{2}$ and $\mu \ge \tau$, we have $s\mu + (1-s)\tau = \frac{1}{2}(\mu + \tau) + (s - \frac{1}{2})(\mu - \tau) \ge \frac{1}{2}(\mu + \tau)$, whence
+\[
+  \frac{s\mu + (1-s)\tau}{(1-s)(\mu + \tau)}
+  \;\ge\; \frac{1}{2(1-s)}
+  \;\ge\; \frac{r^2}{2} \;=\; \frac{32}{64}\,r^2 \;>\; \frac{25}{64}\,r^2 \;\ge\; \|g\|_\infty^2.
+\]
+Thus~\eqref{eq:g-cone} holds strictly, proving $m_r(s) = m_r^{\mathrm{part}}(s)$ for all $r \ge 3$ and $s \in [1 - 1/r^2, 1]$.
+
+\medskip
+\noindent\textbf{Proof of (b): Sharpened continuous exact-$\Q$ bootstrap ($3 \le r \le 12$).}
+Fix $r \in \{3,\dots,12\}$ and let $s_r = s_{\mathrm{glob}}(r)$ from Table~\ref{tab:master}. Because part~(a) already covers $[1 - \frac{1}{r^2}, 1]$, it remains to certify~\eqref{eq:g-cone} uniformly across the entire continuous real interval $[s_r, 1 - \frac{1}{r^2}]$.
+
+\emph{Step 1: Exact rational witness lower bound.} We select an explicit complete $r$-partite graphon $W_w \in \W_r^{\mathrm{part}}$ (either from Balanced-Join $\FamII$ with $2$ parts of size $b$ and $r-2$ parts of size $\frac{1-2b}{r-2}$, or Split $\FamI$ with $1$ part of size $1-a$ and $r-1$ parts of size $\frac{a}{r-1}$) together with rational Rayleigh test vectors $u_1, u_2 \in \Q^2$ on the $2 \times 2$ quotient matrix of $W_w$. Evaluating exact rational Rayleigh quotients produces certified lower bounds $\mu_w \le \lambda_1(W_w)$ and $\tau_w \le -\lambda_{\min}(W_w)$ with $m_{\mathrm{lb}}(r) := s_r \mu_w + (1-s_r)\tau_w \le m_r^{\mathrm{part}}(s_r)$. Because $W_w, T_r \in \W_r^{\mathrm{part}} \subset \W_r$, every $s \in [s_r, 1 - \frac{1}{r^2}]$ obeys the exact affine lower bound
+\begin{equation}\label{eq:affine-lb}
+  m_r(s) \;\ge\; \max\!\left(s\Bigl(1 - \frac{1}{r}\Bigr) + \frac{1-s}{r},\;\; s\,\mu_w + (1-s)\,\tau_w\right).
+\end{equation}
+
+\emph{Step 2: Exact monotonic 2D $(s, \tau)$ interval enclosure.} Let $[s_a, s_b] \subseteq [s_r, 1 - \frac{1}{r^2}]$ be any rational subinterval. For any $s \in [s_a, s_b]$ and any extremal triple $(W, f, g)$ of $m_r(s)$ with eigenvalues $(\mu, \tau)$:
+\begin{enumerate}
+\item From~\eqref{eq:affine-lb} and $\mu \le 1 - \frac{1}{r}$, we have $(1-s)\tau \ge s(\mu_w - (1 - \frac{1}{r})) + (1-s)\tau_w$. Since $1 - \frac{1}{r} - \mu_w \ge 0$ and $\frac{s}{1-s}$ is increasing in $s$,
+\[
+  \tau \;\ge\; \tau_{\mathrm{lb}}(s_b) := \max\!\left(\frac{1}{r},\; \tau_w - \frac{s_b}{1 - s_b}\Bigl(1 - \frac{1}{r} - \mu_w\Bigr)\right).
+\]
+\item Partition $[\tau_{\mathrm{lb}}(s_b), \frac{1}{2}]$ into rational subintervals $[t_0, t_1]$. For $\tau \in [t_0, t_1]$ and $s \in [s_a, s_b]$, comparing against $T_r$ gives $\mu \ge (1 - \frac{1}{r}) - \frac{1-s_a}{s_a}(t_1 - \frac{1}{r})$ (since $\tau \ge \frac{1}{r}$ and $\frac{1-s}{s}$ is decreasing in $s$). Comparing against $W_w$ gives $\mu \ge \mu_w - \frac{1-s}{s}(\tau - \tau_w)$, which is bounded below by $\mu_w - \frac{1-s_a}{s_a}(t_1 - \tau_w)$ when $t_1 \ge \tau_w$ and by $\mu_w + \frac{1-s_b}{s_b}(\tau_w - t_1)$ when $t_1 < \tau_w$. Taking the maximum with $t_0$ yields an exact rational lower bound $\mu_0 \le \mu$ on $[s_a, s_b] \times [t_0, t_1]$. (Boxes with $\mu_0 > 1 - \frac{1}{r}$ are infeasible and vacuously discharged.)
+\item On $[s_a, s_b] \times [t_0, t_1]$ with $\mu \ge \mu_0$:
+\begin{itemize}
+\item $\eta = \frac{(1-s)\tau}{s\mu} \le \frac{(1-s_a) t_1}{s_a \mu_0} =: \eta_{\mathrm{ub}}$;
+\item $\alpha_0 \le \alpha_{0,\mathrm{ub}} := \frac{1}{2}\Bigl(1 + \min\bigl(\lceil\sqrt{1 - \frac{r}{r-1}\mu_0}\rceil,\, \lceil\sqrt{1 - 2 t_0}\rceil\bigr)\Bigr)$, where $\lceil\sqrt{\cdot}\rceil$ and $\lfloor\sqrt{\cdot}\rfloor$ are exact integer-square-root rational bounds at precision $10^{-9}$;
+\item iterating $M_0 = \alpha_{0,\mathrm{ub}}/t_0$ through Lemma~\ref{lem:apriori}(v) up to $18$ times with $f_{\max,\mathrm{ub}} = \lceil\sqrt{1 + \eta_{\mathrm{ub}}}\rceil$ and $f_{\min,\mathrm{lb}} = \lfloor\sqrt{1 - \eta_{\mathrm{ub}}(M_k^2 - 1)}\rfloor$ yields a certified rational upper bound $M \ge \|g\|_\infty$ (since $\frac{f_{\max}}{f_{\min}+f_{\max}}$ increases with $f_{\max}$ and decreases with $f_{\min}$);
+\item the right-hand side of~\eqref{eq:g-cone} rewrites as $1 + \frac{2s-1}{1-s}\cdot\frac{\mu}{\mu+\tau}$, which is strictly increasing in $s > \frac{1}{2}$, strictly increasing in $\mu$, and strictly decreasing in $\tau$, hence bounded below on $[s_a, s_b] \times [t_0, t_1]$ by
+\[
+  \mathrm{RHS}_{\mathrm{lb}} := \frac{s_a \mu_0 + (1 - s_a) t_1}{(1 - s_a)(\mu_0 + t_1)}.
+\]
+\end{itemize}
+\end{enumerate}
+Whenever $M^2 < \mathrm{RHS}_{\mathrm{lb}}$ holds in exact $\Q$ arithmetic on every $\tau$-subinterval $[t_0, t_1]$ across a finite cover of $[s_r, 1 - \frac{1}{r^2}]$, inequality~\eqref{eq:g-cone} is proved uniformly for \emph{every} real $s \in [s_r, 1 - \frac{1}{r^2}]$. The AST-pure zero-float verifier \texttt{verify\_zero\_float.py} executes this exact adaptive cover across all ten clique numbers $r \in \{3, \dots, 12\}$ in $53$ total $s$-slices ($5$ slices for $r=3$, $4$--$7$ slices for $r=4\dots 12$), plus an independent $500$-bin check at each endpoint $s_r$.
+
+\emph{Step 3: Self-contained complete-$r$-partite boundary and exact quadratic upper bound $m_{\mathrm{ub}}(r) \ge m_r^{\mathrm{part}}(s_r)$.}
+To keep all bounds $m_{\mathrm{ub}}(r)$ completely self-contained without relying externally on~\cite{Eriksson2026Partite}, we include a brief direct proof of the radial upper boundary of $\Gam_r^{\mathrm{part}}$ (originally established in~\cite[Theorem~1.1]{Eriksson2026Partite}).
+
+\begin{proposition}[Self-Contained Radial Upper Boundary of $\Gam_r^{\mathrm{part}}$]\label{prop:part-boundary}
+For every integer $r \ge 3$ and every complete $r$-partite graphon $K_p \in \W_r^{\mathrm{part}}$ with part measures $p_1 \ge \cdots \ge p_r \ge 0$, $\sum_{i=1}^r p_i = 1$, and eigenvalues $\mu = \lambda_1(K_p) > 0$, $-\tau = \lambda_{\min}(K_p) < 0$, the ratio $k := \mu/\tau$ lies in $[1, r-1]$ and
+\begin{equation}\label{eq:rho-part}
+  \frac{1}{\tau} \;\ge\; \min\!\bigl(\rho_{\mathrm{II},r}(k),\; \rho_{\mathrm{I},r}(k)\bigr),
+\end{equation}
+where $\rho_{\mathrm{II},r}(k) := 2 + \frac{(r-2)k(k-1)}{(r-3)k + (r-1)}$ (Balanced-Join $\FamII$) and $\rho_{\mathrm{I},r}(k) := \frac{r-1}{r-2}(k-1) + \frac{r-2}{r-1}\frac{k}{k-1}$ (Split $\FamI$, for $k > 1$).
+\end{proposition}
+
+\begin{proof}
+Rescale by $\tau > 0$: set $x_i := p_i/\tau \ge 0$, so $1/\tau = M(x) := \sum_{i=1}^r x_i$. Any nonzero eigenvalue $\lambda$ of $K_p$ not equal to a repeated $-p_i$ satisfies the secular equation $\sum_{i=1}^r \frac{p_i}{\lambda + p_i} = 1$. Since $K_p$ has $r$ parts, Cauchy interlacing implies $\mu \le (r-1)\tau$ (with equality at $T_r$), so $k \in [1, r-1]$; at $k = 1$, $\mu = \tau \le \frac{1}{2}$ gives $M(x) \ge 2 = \rho_{\mathrm{II},r}(1)$. Fix $k \in (1, r-1]$. By compactness of the simplex $\Delta_{r-1}^{\ge}$ and continuity of extreme eigenvalues, $M(x)$ attains its minimum along ray $k$ at some $x^* = (x_1^*, \dots, x_r^*)$ with $m+1$ positive parts ($2 \le m + 1 \le r$). By Cauchy interlacing on the rank-$1$ perturbation $J - \mathrm{diag}(p)$, the minimum eigenvalue $-\tau$ satisfies one of two cases:
+
+\emph{Case A ($x_1^* = x_2^* = 1 \ge x_3^* \ge \cdots \ge x_r^* \ge 0$).} The secular equation at $\lambda = \mu = k\tau$ reads $\sum_{i=3}^r \frac{x_i^*}{k + x_i^*} = 1 - \frac{2}{k+1} = \frac{k-1}{k+1}$. Because $x \mapsto \frac{x}{k+x}$ is strictly concave on $[0,\infty)$, Jensen's inequality forces $\sum_{i=3}^r x_i^*$ to be minimized when $x_3^* = \cdots = x_r^*$, giving $M(x^*) \ge \rho_{\mathrm{II},r}(k)$.
+
+\emph{Case B ($x_1^* > 1 > x_2^* \ge \cdots \ge x_{m+1}^* > 0$).} Here $-\tau$ solves the secular equation $\sum_{i=1}^{m+1} \frac{x_i^*}{x_i^* - 1} = 1$. Set $y_i := \frac{x_i^*}{1 - x_i^*} > 0$ for $2 \le i \le m+1$, so $x_i^* = w(y_i) := \frac{y_i}{1+y_i}$ and $\frac{x_i^*}{k+x_i^*} = v(y_i) := \frac{y_i}{k + (k+1)y_i}$. Holding $x_1^*$ fixed fixes both $\sum_{i=2}^{m+1} y_i$ and $\sum_{i=2}^{m+1} v(y_i)$ while we minimize $\sum_{i=2}^{m+1} w(y_i)$. Direct differentiation yields
+\[
+  w''(y) = -\frac{2}{(1+y)^3}, \qquad
+  v''(y) = -\frac{2k(k+1)}{\bigl(k + (k+1)y\bigr)^3}, \qquad
+  \frac{w''(y)}{v''(y)} = \frac{1}{k(k+1)}\Bigl(k + 1 - \frac{1}{1+y}\Bigr)^3,
+\]
+which is strictly increasing on $(0, \infty)$, so $w'$ is a strictly concave function of $v'$. First, if three coordinates satisfied $y_a > y_b > y_c > 0$, strict concavity of $w'$ in $v'$ makes the $3 \times 3$ Jacobian determinant of $(1, v', w')$ strictly nonzero; by the Implicit Function Theorem, a smooth local curve preserves $\sum y_i$ and $\sum v(y_i)$ while strictly decreasing $\sum w(y_i)$, a contradiction. Second, if two equal larger values exceeded a smaller value ($b > y_c > 0$), the symmetric perturbation $(b + t - s/2, b - t - s/2, y_c + s)$ with $s(t) = -\frac{v''(b)}{v'(y_c) - v'(b)} t^2 + O(t^4)$ preserves both constraints and changes $\sum w$ by $v''(b)\bigl(\frac{w''(b)}{v''(b)} - \frac{w'(b) - w'(y_c)}{v'(b) - v'(y_c)}\bigr) t^2 + O(t^4) < 0$ (by Cauchy's Mean Value Theorem and strict monotonicity of $w''/v''$, since $v''(b) < 0$). Hence $x^*$ has the form $(x_1^*, x_2^*, c, \dots, c)$ with $c$ repeated $q := m - 1$ times. Solving the two linear secular equations for $S = x_1 + x_2$ and $P = x_1 x_2$ gives $M_{m+1}(c) = S(c) + q c$ on $c \in [c_{\FamII}, c_{\FamI}]$ with derivative
+\[
+  \frac{dM_{m+1}}{dc} = \frac{\bigl((m-1)c - (k-1)\bigr)\bigl((m-1)m c^2 + m(k-1)c - 2k\bigr)}{c^3 (m-1) m}.
+\]
+On $(0, c_{\FamI})$ ($c_{\FamI} = \frac{k-1}{m-1}$), the first factor is negative while the quadratic increases strictly from $-2k < 0$, so $dM_{m+1}/dc$ changes sign at most once (from positive to negative). Thus $M_{m+1}(c)$ is minimized at an endpoint: $M(x^*) \ge \min(\rho_{\mathrm{II},m+1}(k), \rho_{\mathrm{I},m+1}(k))$. Finally, for $m + 1 < r$, $\rho_{\mathrm{II},n}(k)$ decreases strictly in $n$ for $k > 1$, and for $k \ge \frac{3m-2}{m}$ (the crossing point of $\rho_{\mathrm{I},m+1}$ and $\rho_{\mathrm{II},m+1}$), setting $m = 2 + u$ ($u \ge 0$) and $k = \frac{3m-2}{m} + t$ ($t \ge 0$) clears the numerator of $\rho_{\mathrm{I},m+1}(k) - \rho_{\mathrm{I},m+2}(k)$ to a polynomial in $(u, t)$ with strictly positive coefficients, giving $\rho_{\mathrm{I},m+1}(k) > \rho_{\mathrm{I},r}(k)$ by induction and completing~\eqref{eq:rho-part}.
+\end{proof}
+
+By Proposition~\ref{prop:part-boundary}, $s_r \mu + (1-s_r)\tau \le M$ holds over all of $\W_r^{\mathrm{part}}$ whenever $\frac{s_r k + (1 - s_r)}{\rho_{\mathrm{II},r}(k)} \le M$ on $[1, r-1]$ and $\frac{s_r k + (1 - s_r)}{\rho_{\mathrm{I},r}(k)} \le M$ on $(1, r-1]$. Clearing denominators produces two explicit quadratics in $k$,
+\begin{align*}
+  Q_2(k) &:= \bigl[M(r-2) - s_r(r-3)\bigr] k^2
+           + \bigl[M(r-4) - s_r(r-1) - (1-s_r)(r-3)\bigr] k \\
+         &\qquad + (r-1)\bigl[2M - (1-s_r)\bigr], \\
+  Q_1(k) &:= \bigl[M(r-1)^2 - s_r(r-1)(r-2)\bigr] k^2
+           + \bigl[M(r-2)^2 - (r-1)(r-2)\bigr] k + M(r-2)^2,
+\end{align*}
+whose nonnegativity on $[1, r-1]$ and $[0, r-2]$ (for $Q_1$ shifted to $u = k - 1$) is certified in exact $\Q$ via positive leading coefficient and nonpositive discriminant (or vertex outside the interval with nonnegative endpoints). This yields every rational upper bound $m_{\mathrm{ub}}(r)$ in Table~\ref{tab:master} (within $10^{-6}$ of $m_{\mathrm{lb}}(r)$).
+\end{proof}
+
+%======================================================================
+\section{Unconditional Global Upper Bounds on Unweighted \texorpdfstring{$K_{r+1}$}{K\_(r+1)}-Free Spectral Spread (Theorem~\ref{thm:spread})}\label{sec:spread}
+%======================================================================
+
+We now intersect the certified global supporting hyperplanes $s_r \mu(W) + (1-s_r)\tau(W) \le m_{\mathrm{ub}}(r)$ of Theorem~\ref{thm:global-mr}(b) with universal graphon inequalities to prove Theorem~\ref{thm:spread}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:spread}]
+\textbf{Part (a1): Zero-external-theorem Hilbert--Schmidt bound for $K_4$-free graphons.}
+For any graphon $W \in \W_0$, since $0 \le W(x, y) \le 1$, the Hilbert--Schmidt norm obeys
+\[
+  \mu^2 + \tau^2 \;\le\; \sum_{i} \lambda_i(W)^2 \;=\; \iint_{[0,1]^2} W(x,y)^2\,dx\,dy
+  \;\le\; \iint_{[0,1]^2} W(x,y)\,dx\,dy \;=\; \langle \mathbf{1}, W\mathbf{1}\rangle \;\le\; \mu.
+\]
+Now let $W \in \W_3$ and set $U := \mu + \tau$. By Theorem~\ref{thm:global-mr}(b) at $r = 3$, $\frac{37}{50}\mu + \frac{13}{50}\tau \le m_{\mathrm{ub}}(3) = \frac{292717}{500000}$. Substituting $\tau = U - \mu$ gives $\frac{12}{25}\mu \le m_{\mathrm{ub}}(3) - \frac{13}{50} U$. If $U \ge \frac{553}{500} = 1.106$, then $\mu \le \mu_* := \frac{25}{12}\bigl(\frac{292717}{500000} - \frac{13}{50}\cdot\frac{553}{500}\bigr) = \frac{148937}{240000} \approx 0.620571$. On the other hand, $\mu^2 + (U - \mu)^2 \le \mu$ implies $2\mu^2 - (2U + 1)\mu + U^2 \le 0$. Since $U \ge 1.106 > 0$ and the quadratic $q_U(\mu) := 2\mu^2 - (2U+1)\mu + U^2$ is decreasing in $\mu$ on $(-\infty, \frac{2U+1}{4}]$ (note $\mu_* < 0.621 < 0.803 = \frac{2(1.106)+1}{4}$) and increasing in $U$ for $U > \mu_*$, we get
+\[
+  q_U(\mu) \;\ge\; q_{1.106}(\mu_*) = 2\mu_*^2 - 3.212\,\mu_* + 1.106^2 > 1.7 \times 10^{-4} > 0,
+\]
+a contradiction. Hence every $W \in \W_3$ satisfies $S(W) < 1.106 < \frac{2}{\sqrt{3}}$ with zero external results.
+
+\medskip
+\noindent\textbf{Part (a2): Two-line LP duality with $\mu + 3\tau \le 2$.}
+By~\cite[Theorem~1]{HL2026} (at $s = \tfrac{1}{4}$), every graphon $W \in \W_0$ satisfies $\mu + 3\tau \le 2$. Combining this with $s_r \mu + (1-s_r)\tau \le m_{\mathrm{ub}}(r)$ via the exact algebraic identity (formalized in Lean~4 as \texttt{lp\_duality\_elementary\_spread})
+\begin{equation}\label{eq:lp-duality}
+  (4 s_r - 1)(\mu + \tau)
+  \;=\; 2\bigl(s_r \mu + (1 - s_r)\tau\bigr) + (2 s_r - 1)(\mu + 3\tau)
+\end{equation}
+and noting $4 s_r - 1 > 0$ and $2 s_r - 1 > 0$ (since $s_r > \frac{1}{2}$) yields
+\[
+  \mu + \tau \;\le\; U_{\mathrm{elem}}(r) := \frac{2 m_{\mathrm{ub}}(r) + 2(2 s_r - 1)}{4 s_r - 1}.
+\]
+Substituting $(s_3, m_{\mathrm{ub}}(3)) = (\frac{37}{50}, \frac{292717}{500000})$ gives $U_{\mathrm{elem}}(3) = \frac{532717}{490000} \approx 1.08718$ (already strictly improving upon naive Tur\'an--Hou--Lu $1.09359$). Substituting $(s_4, m_{\mathrm{ub}}(4)) = (\frac{409}{500}, \frac{662823}{1000000})$ gives $U_{\mathrm{elem}}(4) = \frac{1298823}{1136000} \approx 1.14333 < \frac{2}{\sqrt{3}}$.
+
+\medskip
+\noindent\textbf{Part (b): Exact $3$-arc Hou--Lu intersection ($3 \le r \le 11$).}
+For any $W \in \W_r$, if $\tau = 0$ then $S(W) = \mu \le 1 - \frac{1}{r} < 1 < U_{\mathrm{HL}}(r)$. Assume $\tau > 0$ and set the eigenvalue ratio $k := \mu/\tau \ge 1$ (since $\mu \ge \tau$).
+
+First, from Theorem~\ref{thm:global-mr}(b), $(s_r k + 1 - s_r)\tau = s_r \mu + (1-s_r)\tau \le m_{\mathrm{ub}}(r)$, so
+\begin{equation}\label{eq:bms-k}
+  \mu + \tau = (k + 1)\tau \;\le\; \frac{k + 1}{s_r k + 1 - s_r}\,m_{\mathrm{ub}}(r).
+\end{equation}
+Since $s_r > \frac{1}{2}$, the derivative $\frac{d}{dk}\frac{k+1}{s_r k + 1 - s_r} = \frac{1 - 2s_r}{(s_r k + 1 - s_r)^2} < 0$ is strictly negative. Setting
+\[
+  k_0(r) := \frac{m_{\mathrm{ub}}(r) - (1 - s_r) U_{\mathrm{HL}}(r)}{s_r U_{\mathrm{HL}}(r) - m_{\mathrm{ub}}(r)}
+  \qquad \text{(well-defined since } s_r U_{\mathrm{HL}}(r) > m_{\mathrm{ub}}(r)\text{)},
+\]
+the bound~\eqref{eq:bms-k} immediately proves $\mu + \tau \le U_{\mathrm{HL}}(r)$ for \emph{all} $k \ge k_0(r)$.
+
+It remains to verify $\mu + \tau \le U_{\mathrm{HL}}(r)$ for $k \in [1, k_0(r)]$, where we invoke the unconstrained joint eigenvalue boundary of Hou and Lu~\cite[Theorem~3]{HL2026}. By~\cite[Theorem~3]{HL2026}, for every $W \in \W_0$ with $\mu/\tau = k \in [1, 2+\sqrt{3}]$,
+\begin{equation}\label{eq:hl-3arc}
+  \mu + \tau \;\le\; \max\!\left(\frac{(k+1)^2}{k^2 + k + 2},\;\; \sup_{x \in [0, 1]} \frac{k + 1}{N(k, x/k)}\right),
+\end{equation}
+where the first branch is the Balanced-Join arc (strictly increasing on $[1, 3)$ since $\frac{d}{dk}\frac{(k+1)^2}{k^2+k+2} = \frac{(k+1)(3-k)}{(k^2+k+2)^2} > 0$, with global maximum $\frac{8}{7} < 1.14286$ at $k = 3$) and the second branch is the looped-path arc ($x = ku \in [0, 1]$) with
+\begin{equation}\label{eq:N-path}
+  N(k, x/k) \;=\; \frac{k(k-1)}{k-x} + \frac{(k^2 - x)(1 - x)}{k(k-1)} + \frac{k(k-1)\,x}{(k^2 - x)(1 - x)}.
+\end{equation}
+Clearing denominators in $N(k, x/k) - \frac{k+1}{U} \ge 0$ (where $k > 1$ and $x \in [0, 1)$ make the denominator $k(k-1)(k-x)(k^2-x)(1-x) > 0$, while $N(k, x/k) \to +\infty$ as $x \to 1^-$) gives the exact degree-$(6, 5)$ bivariate polynomial
+\begin{align}
+  P_U(k, x) &:=\; k^2(k-1)^2(k^2 - x)(1 - x) + (k^2 - x)^2(1 - x)^2(k - x) \nonumber \\
+            &\qquad + k^2(k-1)^2 x(k - x) - \frac{1}{U}\,k(k-1)(k+1)(k-x)(k^2-x)(1-x).\label{eq:PU-poly}
+\end{align}
+Crucially, we certify \emph{both} branches of~\eqref{eq:hl-3arc} directly across the entire interval $[1, k_0(r)]$ for every $r \in \{3, \dots, 11\}$, without invoking any crossing-point structure for $k_c$:
+\begin{enumerate}
+\item \textbf{Balanced-Join branch on $[1, k_0(r)]$.} Since $k \mapsto \frac{(k+1)^2}{k^2+k+2}$ is strictly increasing on $[1, 3)$ and achieves its global maximum $\frac{8}{7} \approx 1.14286$ at $k = 3$, it suffices to check $\frac{(k_0(r)+1)^2}{k_0(r)^2 + k_0(r) + 2} \le U_{\mathrm{HL}}(r)$ when $k_0(r) < 3$ ($r \in \{3,4,5,6,7\}$) and $\frac{8}{7} \le U_{\mathrm{HL}}(r)$ when $k_0(r) \ge 3$ ($r \in \{8,9,10,11\}$). All nine exact inequalities hold (and the four integer clearings for $r \in \{3, 4, 5, 6\}$ are independently mechanized in Lean~4.36.0).
+\item \textbf{Looped-path branch near $k = 1$: three-line AM--GM bound on $(1, \frac{23}{20}]$.} For every $k > 1$ and every $x \in [0, 1)$, set $A := \frac{k(k-1)}{k-x} > 0$ and $B := \frac{(k^2 - x)(1 - x)}{k(k-1)} > 0$, so $N(k, x/k) = A + B + \frac{x}{B}$. Because $k > 1$ implies $k^2 - x > k - x > 0$, we have $A B = \frac{(k^2 - x)(1 - x)}{k - x} > 1 - x$, hence $A > \frac{1 - x}{B}$ and by AM--GM:
+\begin{equation}\label{eq:N-gt-2}
+  N(k, x/k) \;=\; A + B + \frac{x}{B} \;>\; \frac{1 - x}{B} + B + \frac{x}{B} \;=\; B + \frac{1}{B} \;\ge\; 2.
+\end{equation}
+Consequently, for every $k \in (1, \frac{23}{20}]$ and every $r \in \{3, \dots, 11\}$, $\frac{k + 1}{N(k, x/k)} < \frac{23/20 + 1}{2} = \frac{43}{40} = 1.075 < 1.07884 \le U_{\mathrm{HL}}(r)$!
+\item \textbf{Looped-path branch on $[\frac{23}{20}, k_0(r)]$: exact 2D Bernstein certification ($128$ boxes).} On the remaining rectangle $[\frac{23}{20}, k_0(r)] \times [0, 1]$ (split at $k = \frac{51}{20}$ whenever $k_0(r) > \frac{51}{20}$), converting $P_{U_{\mathrm{HL}}(r)}(k, x)$ into the exact bivariate Bernstein basis via exact rational de Casteljau subdivision certifies every Bernstein coefficient nonnegative in exact $\Q$ arithmetic across $3, 4, 8, 13, 17, 19, 19, 18, 27$ boxes ($128$ boxes total across $3 \le r \le 11$, Table~\ref{tab:master}; explicit boxes for $r = 3, 4$ appear in Appendix~\ref{app:certs}). Finally, $3 U_{\mathrm{HL}}(r)^2 < 4$ holds in exact integer arithmetic for all $3 \le r \le 11$, confirming $U_{\mathrm{HL}}(r) < \frac{2}{\sqrt{3}}$.
+\end{enumerate}
+\end{proof}
+
+%======================================================================
+\section{Machine Verification, Pure-\texorpdfstring{\texttt{Init}}{Init} Lean 4.36.0 Formalization, and Adversarial Controls}\label{sec:verify}
+%======================================================================
+
+To guarantee complete reproducibility and zero floating-point rounding artifacts, every theorem and numerical certificate is backed by a three-layer verification pipeline available in the companion MIT repository (\texttt{v1.0.0}):
+
+\begin{enumerate}
+\item \textbf{AST-pure zero-float exact-$\Q$ verifier} (\texttt{verify/verify\_zero\_float.py}).\\
+Using Python's standard library exclusively (\texttt{fractions.Fraction}, \texttt{math.isqrt}, \texttt{math.comb}, \texttt{ast}, \texttt{json}), the script first runs a self-AST audit confirming zero floating-point literals, zero \texttt{float()} calls, and zero floating-point math/third-party imports (\texttt{AST\_AUDIT=(0, 0, 0)}). It then verifies five pillars from \texttt{data/c89\_certificates.json}:
+\begin{itemize}
+\item \emph{Pillar 1 (Theorem~\ref{thm:bms}):} Exact check of Lemma~\ref{lem:avg}, recursive construction of dominating complete $r$-partite graphs, and exact Bhattacharyya--Hellinger equality witnesses across $24$ test pairs on $C_5, C_7$, Petersen, $W_5 = K_1 \vee C_5$, $K_2 \vee C_5$, and $K_1 \vee \mathrm{Petersen}$.
+\item \emph{Pillar 2 (Theorem~\ref{thm:phase}):} Exact rational verification of $C_5$ phase-transition witnesses at $\rho = 1 + 1/N$ ($N \in \{10, 100, 1000, 10000\}$) against all $15$ nontrivial bipartitions, plus exact verification of the huge-hub $W_5 = K_1 \vee C_5$ witness against all $3^5 = 243$ inequivalent $3$-colorings.
+\item \emph{Pillar 3 \& 4 (Theorems~\ref{thm:global-mr} and~\ref{thm:spread}):} Exact Rayleigh witnesses $m_{\mathrm{lb}}(r)$, exact quadratic discriminant certification of $m_{\mathrm{ub}}(r)$, $500$-bin endpoint bootstrap, continuous 2D $(s, \tau)$ adaptive interval certification across all $[s_{\mathrm{glob}}(r), 1 - 1/r^2]$ ($53$ rational slices total), Balanced-Join checks, AM--GM threshold $43/40 < U_{\mathrm{HL}}(r)$, and exact 2D Bernstein path-arc certification across the entire interval $[\frac{23}{20}, k_0(r)] \times [0, 1]$ ($128$ boxes across all $r = 3\dots 11$, zero dependence on $k_c$).
+\item \emph{Pillar 5 (Adversarial negative controls):} Six negative controls verify that tampering $s_{\mathrm{glob}}(3)$ down to $0.700$, tampering $m_{\mathrm{ub}}(3)$ below $m_{\mathrm{lb}}(3)$, tampering $U_{\mathrm{HL}}(3)$ to $1.07$, or tampering $U_{\mathrm{HL}}(7)$ to $1.14$ are all rejected, while verifying BMS holds at the boundary $\rho = 1$ on $C_5$ and verifying the analytic $1 - 1/r^2$ clearing across $3 \le r \le 100$.
+\end{itemize}
+All $10$ tests in \texttt{tests/test\_c89.py} pass under \texttt{pytest -W error}.
+
+\item \textbf{Standalone pure-\texttt{Init} Lean~4.36.0 formalization}\\
+(\texttt{lean/BilinearMotzkinStraus.lean}). Using \emph{zero} Mathlib imports and the strict compiler flag \texttt{-DwarningAsError=true}, we formalize $10$ core theorems in $\approx 1{,}020$ lines of constructive Lean~4.36.0 (compiling in $< 2$ seconds):
+\begin{itemize}
+\item \texttt{universal\_neighborhood\_averaging\_identity} (Lemma~\ref{lem:avg}, all $n \in \N$, all simple graphs $G$, all $p, q : \N \to \Z$);
+\item \texttt{exists\_vertex\_delta\_nonneg} ($\exists v < n,\, \Delta_G(v) \ge 0$ for all $p, q \ge 0$ with $P, Q > 0$);
+\item \texttt{bilinear\_motzkin\_straus\_domination} (full Theorem~\ref{thm:bms}(a) for all $n \in \N$ and all $r \ge 1$ by induction on $r$);
+\item \texttt{hellinger\_cauchy\_schwarz\_all\_r} (Theorem~\ref{thm:bms}(c) Cauchy--Schwarz clearing for all $r \ge 1$);
+\item \texttt{rank2\_bilinear\_factorization} (identity~\eqref{eq:factorization}), \texttt{c5\_phase\_transition\_window\_pos} (numerator positivity of~\eqref{eq:c5-window} for all $N > D > 0$), \texttt{all\_r\_global\_threshold\_clearing} ($25 r^2 < 32 r^2$ and $r^2 - 1 \ge 8$ for all $r \ge 3$), \texttt{lp\_duality\_elementary\_spread} (identity~\eqref{eq:lp-duality}), and exact integer clearings\\
+\texttt{r3\_certified\_spread\_clearings} and \texttt{r4\_r5\_r6\_certified\_spread\_clearings}.
+\end{itemize}
+Running \texttt{lean/AuditAxioms.lean} confirms that \emph{every single one} of the $10$ theorems depends exclusively on \texttt{[propext, Quot.sound]}—with zero \texttt{sorryAx}, zero \texttt{Classical.choice}, zero \texttt{Lean.ofReduceBool}, and zero \texttt{Lean.trustCompiler}.
+
+\item \textbf{Independent $50$-digit numerical cross-validation}\\
+(\texttt{verify/verify\_mpmath\_crosscheck.py}). An independent \texttt{mpmath} ($50$-digit precision) script re-optimizes $\FamI$ and $\FamII$ directly via golden-section search, verifies the $C_5$ margins, checks $\max M^2/\mathrm{RHS} < 1$ across $1{,}000$ grid points per clique number, and tests $U_{\mathrm{HL}}(r)$ against both the Balanced-Join curve and direct $3 \times 3$ looped-path eigenvalue evaluations.
+\end{enumerate}
+
+%======================================================================
+\section{Open Problems and Outlook}\label{sec:open}
+%======================================================================
+
+Our results leave three crisp frontier problems:
+\begin{enumerate}
+\item \textbf{Closing the intermediate strip $(\frac{1}{4}, s_{\mathrm{glob}}(r))$ and exact $K_4$-free unweighted spread.} For $K_4$-free graphons ($r = 3$), Theorem~\ref{thm:spread}(b) narrows the unweighted spread interval to $[1.05320,\, 1.07884]$, leaving a gap of $0.02564$. Pushing $s_{\mathrm{glob}}(3)$ below $0.740$ requires sharper $L^\infty$ control on the negative eigenfunction $g$ beyond first-moment Bessel--Motzkin--Straus bounds (e.g., incorporating higher spectral trace constraints $\sum \lambda_i^k$ or $K_4$-free degree-profile inequalities). Reaching $s = \tfrac{1}{2}$ directly would resolve~\cite[Conjecture~8.1]{Eriksson2026Partite} ($m_r(\tfrac{1}{2}) = m_r^{\mathrm{part}}(\tfrac{1}{2})$ for $3 \le r \le 11$).
+\item \textbf{Beyond the $\rho_c = 1$ barrier.} Theorem~\ref{thm:phase} shows that pointwise $K_{r+1}$-free graph domination for $f^\top A_G f - g^\top A_G g$ fails immediately above $\rho = 1$. Yet for \emph{eigenfunctions} of extremal graphons in $\W_r$, $(f, g)$ are coupled by $Wf = \mu f$, $Wg = -\tau g$, and $f \perp g$, so $m_r(s) = m_r^{\mathrm{part}}(s)$ is conjectured to persist down to $s = \tfrac{1}{4}$ for $r \le 11$ (well below $s_{\mathrm{glob}}(r)$ where $\sqrt{\frac{1-s}{s}} \|g/f\|_\infty > 1$). Developing a spectral (rather than arbitrary-vector) symmetrization that survives $\rho > 1$ is the central open challenge.
+\item \textbf{Hypergraph bilinear Motzkin--Straus.} Does Lemma~\ref{lem:avg} admit a $k$-uniform hypergraph analogue for multilinear forms $\sum_{e \in E(H)} p_{1,v_1} \cdots p_{k,v_k}$ on $K_{r+1}^{(k)}$-free $k$-graphs, yielding asymmetric Tur\'an-density bounds in terms of multilinear Hellinger affinities?
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\appendix
+\section{Hand-Auditable Exact Rational Certificate Tables}\label{app:certs}
+
+To enable direct hand or independent-script audit from the manuscript alone, Tables~\ref{tab:app-wit}--\ref{tab:app-bern} record the exact rational complete-$r$-partite Rayleigh witnesses for all $3 \le r \le 12$, the complete $5$-slice continuous cover of $[37/50, 8/9]$ for $r = 3$, and the complete 2D Bernstein box decompositions for $r = 3$ ($3$ boxes) and $r = 4$ ($4$ boxes) on $[\frac{23}{20}, k_0(r)] \times [0, 1]$. The full JSON data for all $53$ continuous $s$-slices and $128$ Bernstein boxes is archived in \texttt{data/c89\_certificates.json}.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact rational Split ($\FamI$) Rayleigh witnesses ($p = a \in \Q$, test vectors $(1, c)$ for $\mu_w$ and $(1, -d)$ for $\tau_w$ when quotient-attained, or internal $\tau_w = a/(r-1)$ for $r=3$) and exact rational intersection parameters $(U_{\mathrm{HL}}, k_0)$ for $3 \le r \le 12$.}
+\label{tab:app-wit}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}rllllll@{}}
+\toprule
+$r$ & Mode & $a$ & $c$ & $d$ & $U_{\mathrm{HL}}(r)$ & $k_0(r)$ \\
+\midrule
+$3$  & $\FamI_{\mathrm{int}}$  & $187/250$   & $113381/100000$ & $0$            & $26971/25000$  & $254113/177423$ \\
+$4$  & $\FamI_{\mathrm{quot}}$ & $343/500$   & $1839/2000$     & $118799/50000$ & $111611/100000$ & $22984549/12507749$ \\
+$5$  & $\FamI_{\mathrm{quot}}$ & $299/400$   & $93749/100000$  & $315779/100000$ & $113291/100000$ & $57210197/25945397$ \\
+$6$  & $\FamI_{\mathrm{quot}}$ & $99/125$    & $95229/100000$  & $199923/50000$ & $114011/100000$ & $163611/64411$ \\
+$7$  & $\FamI_{\mathrm{quot}}$ & $103/125$   & $48127/50000$   & $243203/50000$ & $4587/4000$    & $358367/127855$ \\
+$8$  & $\FamI_{\mathrm{quot}}$ & $1697/2000$ & $12131/12500$   & $36069/6250$   & $23013/20000$  & $253879/83645$ \\
+$9$  & $\FamI_{\mathrm{quot}}$ & $347/400$   & $97643/100000$  & $335261/50000$ & $11529/10000$  & $569047/175397$ \\
+$10$ & $\FamI_{\mathrm{quot}}$ & $353/400$   & $12261/12500$   & $382851/50000$ & $11541/10000$  & $2746987/799947$ \\
+$11$ & $\FamI_{\mathrm{quot}}$ & $447/500$   & $24591/25000$   & $428711/50000$ & $5773/5000$    & $2110533/585458$ \\
+$12$ & $\FamI_{\mathrm{quot}}$ & $1807/2000$ & $49291/50000$   & $118717/12500$ & ---            & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete exact $5$-slice continuous cover of $[37/50, 8/9]$ certifying Theorem~\ref{thm:global-mr}(b) for $r = 3$ (left), and complete exact 2D Bernstein box covers of $[\frac{23}{20}, k_0(r)] \times [0, 1]$ for $r = 3$ ($3$ boxes) and $r = 4$ ($4$ boxes) certifying $P_{U_{\mathrm{HL}}(r)}(k, x) \ge 0$ in Theorem~\ref{thm:spread}(b) (right).}
+\label{tab:app-bern}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+\multicolumn{3}{c}{$r = 3$ Continuous $s$-Slices ($[37/50, 8/9]$)} \\
+\cmidrule(lr){1-3}
+$[s_a, s_b]$ & $n_{\mathrm{fine}}$ & $n_{\mathrm{coarse}}$ \\
+\midrule
+$[37/50,\; 1079/1440]$   & $350$ & $200$ \\
+$[1079/1440,\; 2731/3600]$ & $350$ & $200$ \\
+$[2731/3600,\; 1399/1800]$ & $180$ & $80$  \\
+$[1399/1800,\; 733/900]$   & $180$ & $80$  \\
+$[733/900,\; 8/9]$         & $180$ & $80$  \\
+\bottomrule
+\end{tabular}
+\hfill
+\begin{tabular}{@{}rccc@{}}
+\toprule
+\multicolumn{4}{c}{$r = 3, 4$ Full 2D Bernstein Boxes ($P_{U_{\mathrm{HL}}} \ge 0$)} \\
+\cmidrule(lr){1-4}
+$r$ & $[k_a, k_b]$ & $[x_0, x_1]$ & $\min b_{ij}$ \\
+\midrule
+$3$ & $[23/20,\; 254113/177423]$ & $[0, 1/2]$   & $+2.76 \times 10^{-2}$ \\
+$3$ & $[23/20,\; 254113/177423]$ & $[1/2, 3/4]$ & $+1.06 \times 10^{-3}$ \\
+$3$ & $[23/20,\; 254113/177423]$ & $[3/4, 1]$   & $+1.70 \times 10^{-3}$ \\
+\midrule
+$4$ & $[23/20,\; k_0(4)]$        & $[0, 1/2]$   & $+7.97 \times 10^{-3}$ \\
+$4$ & $[23/20,\; k_{\mathrm{mid}}]$ & $[1/2, 3/4]$ & $+1.99 \times 10^{-3}$ \\
+$4$ & $[23/20,\; k_{\mathrm{mid}}]$ & $[3/4, 1]$   & $+2.36 \times 10^{-3}$ \\
+$4$ & $[k_{\mathrm{mid}},\; k_0(4)]$ & $[1/2, 1]$ & $+2.30 \times 10^{-2}$ \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\raggedright\scriptsize Note: $k_0(4) = 22984549/12507749$ and $k_{\mathrm{mid}} = (23/20 + k_0(4))/2 = 747369207/500309960$.
+\end{table}
+
+\end{document}

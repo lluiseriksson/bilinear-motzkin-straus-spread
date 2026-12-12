@@ -1,0 +1,12 @@
+name = "BilinearMotzkinStraus"
+version = "1.0.0"
+defaultTargets = ["BilinearMotzkinStraus", "AuditAxioms"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "BilinearMotzkinStraus"
+
+[[lean_lib]]
+name = "AuditAxioms"

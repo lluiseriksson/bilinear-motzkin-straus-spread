@@ -1,0 +1,43 @@
+name: Verify Exact-Q Certificates & Lean 4.36.0
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  exact-q-and-pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run AST-pure zero-float exact-Q verifier
+        run: python3 verify/verify_zero_float.py
+      - name: Install pytest and mpmath
+        run: pip install pytest mpmath
+      - name: Run pytest -W error
+        run: pytest -W error
+      - name: Run 50-digit mpmath cross-check
+        run: python3 verify/verify_mpmath_crosscheck.py
+
+  lean-4-36-pure-init:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build BilinearMotzkinStraus & AuditAxioms (-DwarningAsError=true)
+        working-directory: lean
+        run: |
+          lake build 2>&1 | tee lean_build.log
+          grep -q "Build completed successfully" lean_build.log
+          if grep -E "sorryAx|Classical\.choice|ofReduceBool|trustCompiler" lean_build.log; then
+            echo "FORBIDDEN AXIOM DETECTED!"
+            exit 1
+          fi
