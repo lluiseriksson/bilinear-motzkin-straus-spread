@@ -3,8 +3,8 @@
 Companion MIT code, exact-$\mathbb{Q}$ certificates, and standalone pure-`Init` Lean 4.36.0 formalization for:
 
 > **Lluis Eriksson**, *The Bilinear Motzkin–Straus Theorem, Indefinite Rank-2 Phase Transition, and Unconditional Global Complete-$r$-Partite Regimes for $K_{r+1}$-Free Spectral Spread*  
-> AIRR.SCIENCE Record **`ARR-2026-FAJMNNNPZ89CATQX` v1** (`ark:/77985/a1arr2026fajmnnnpz89catqx.v1`)  
-> https://airr.science/papers/ARR-2026-FAJMNNNPZ89CATQX/
+> AIRR.SCIENCE Record **`ARR-2026-3SWJNT5AWG8YCS2X` v1** (`ark:/77985/a1arr20263swjnt5awg8ycs2x.v1`)  
+> https://airr.science/papers/ARR-2026-3SWJNT5AWG8YCS2X/
 
 ## Main Certified Results
 
